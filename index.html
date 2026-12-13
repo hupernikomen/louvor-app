@@ -264,7 +264,7 @@
                   Renomear
                 </button>
               </div>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">3 louvores + 1 hino • Ordem litúrgica por tags com aproximação tonal sempre que possível</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">3 louvores + 1 hino • Sequência priorizada pelas tags (tom usado apenas como desempate)</p>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
               <span id="culto1ToneSummary" class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"></span>
@@ -355,7 +355,7 @@
                     Renomear
                   </button>
                 </div>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">1 louvor • Prioriza louvores com tag <span class="font-semibold text-amber-600 dark:text-amber-400">primeira</span> e proximidade tonal</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">1 louvor • Prioriza louvores com tag <span class="font-semibold text-amber-600 dark:text-amber-400">primeira</span></p>
               </div>
               <div class="flex items-center gap-1.5 flex-wrap justify-end shrink-0">
                 <button
@@ -945,6 +945,15 @@
     let rosterContext = null;
     let dataModalMode = 'export-json';
 
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function getCultoName(cultoNum) {
       const custom = String(state.cultoNames?.[cultoNum] || '').trim();
       return custom || DEFAULT_CULTO_NAMES[cultoNum] || `Culto ${cultoNum}`;
@@ -1026,6 +1035,8 @@
       return diff > 6 ? 12 - diff : diff;
     }
 
+    // Prioridade 1: sequência exata das tags:
+    // primeira (1), segunda (2), terceira (3), quarta (4), quinta (5), hino (6), ceia (7), sem tag / outras (8)
     function liturgicalOrderScore(song) {
       const tags = song.tags || [];
       if (tags.includes('primeira')) return 1;
@@ -1033,32 +1044,45 @@
       if (tags.includes('terceira')) return 3;
       if (tags.includes('quarta')) return 4;
       if (tags.includes('quinta')) return 5;
-      if (tags.includes('ceia')) return 6;
-      if (tags.includes('hino')) return 7;
+      if (tags.includes('hino')) return 6;
+      if (tags.includes('ceia')) return 7;
       return 8;
     }
 
+    // Ordena estritamente pela sequência das tags primeiro; usa proximidade de tom como desempate
+    // e ordem alfabética como desempate final
     function sortSongsLiturgicalAndTonal(songs) {
       if (songs.length <= 1) return [...songs];
-      const pool = [...songs].sort((a, b) => liturgicalOrderScore(a) - liturgicalOrderScore(b));
+      const pool = [...songs].sort((a, b) => {
+        const tagDiff = liturgicalOrderScore(a) - liturgicalOrderScore(b);
+        if (tagDiff !== 0) return tagDiff;
+        return a.title.localeCompare(b.title, 'pt-BR');
+      });
+
       const ordered = [pool.shift()];
 
       while (pool.length > 0) {
         const prev = ordered[ordered.length - 1];
-        let bestIndex = 0;
-        let bestScore = Infinity;
+        const minTagRank = Math.min(...pool.map((s) => liturgicalOrderScore(s)));
+        const topTagCandidates = pool.filter((s) => liturgicalOrderScore(s) === minTagRank);
 
-        pool.forEach((cand, idx) => {
-          const litGap = Math.abs(liturgicalOrderScore(prev) - liturgicalOrderScore(cand));
+        let chosen = topTagCandidates[0];
+        let bestToneDist = Infinity;
+
+        topTagCandidates.forEach((cand) => {
           const tDist = toneDistance(prev.tone, cand.tone);
-          const score = litGap * 10 + (tDist === 99 ? 4 : tDist);
-          if (score < bestScore) {
-            bestScore = score;
-            bestIndex = idx;
+          const normDist = tDist === 99 ? 99 : tDist;
+          if (
+            normDist < bestToneDist ||
+            (normDist === bestToneDist && cand.title.localeCompare(chosen.title, 'pt-BR') < 0)
+          ) {
+            bestToneDist = normDist;
+            chosen = cand;
           }
         });
 
-        ordered.push(pool.splice(bestIndex, 1)[0]);
+        const idx = pool.findIndex((s) => s.id === chosen.id);
+        ordered.push(pool.splice(idx, 1)[0]);
       }
 
       return ordered;
@@ -1666,7 +1690,7 @@
 
       const tones = [...c1Louvores, c1Hino].filter((s) => s && s.tone).map((s) => s.tone);
       document.getElementById('culto1ToneSummary').textContent =
-        tones.length > 0 ? `Sequência de tons: ${tones.join(' → ')}` : 'Tons livres no ensaio';
+        tones.length > 0 ? `Tons (desempate): ${tones.join(' → ')}` : 'Tons livres no ensaio';
 
       c1Louvores.forEach((song, idx) => {
         c1Box.appendChild(
@@ -1727,7 +1751,7 @@
           weekNumber: week.weekNumber,
           section: 'culto3_louvor',
           index: 0,
-          badgeText: hasPrimeira ? 'Tag: primeira' : 'Prioridade tonal',
+          badgeText: hasPrimeira ? 'Tag: primeira' : 'Seleção automática',
         })
       );
 
@@ -2168,149 +2192,34 @@
       if (section === 'culto2_louvor') currentSong = getSongById(week.culto2.louvor);
       if (section === 'culto2_hino') currentSong = getSongById(week.culto2.hino);
       if (section === 'culto3_louvor') currentSong = getSongById(week.culto3.louvor);
-      if (section === 'culto4_musica') currentSong = getSongById(week.culto4.musicas[index]);
+      if (section === 'culto4_musica') currentSong = getSongById(week.culto4?.musicas?.[index]);
 
-      const catRow = document.getElementById('swapCategoryFilterRow');
-      const catSel = document.getElementById('swapCategorySelect');
+      const c4Name = getCultoName(4);
+      document.getElementById('swapModalTitle').textContent = isAddCulto4
+        ? `Adicionar Música ao ${c4Name}`
+        : `Trocar Música • ${currentSong ? currentSong.title : 'Slot'}`;
+      document.getElementById('swapModalContext').textContent = `Semana ${weekNumber} • ${
+        allowAnyCategory ? 'Escolha livre (Louvor ou Hino CC)' : isHino ? 'Categoria: Hino CC' : 'Categoria: Louvor'
+      }`;
+
+      const filterRow = document.getElementById('swapCategoryFilterRow');
+      const catSelect = document.getElementById('swapCategorySelect');
       if (allowAnyCategory) {
-        catRow.classList.remove('hidden');
-        catRow.classList.add('flex');
-        catSel.value = 'all';
+        filterRow.classList.remove('hidden');
+        filterRow.classList.add('flex');
+        catSelect.value = 'all';
       } else {
-        catRow.classList.add('hidden');
-        catRow.classList.remove('flex');
+        filterRow.classList.add('hidden');
+        filterRow.classList.remove('flex');
       }
 
-      document.getElementById('swapModalTitle').textContent = isAddCulto4
-        ? `Adicionar Música ao ${getCultoName(4)}`
-        : 'Trocar Música do Slot';
-      document.getElementById('swapModalContext').textContent = isAddCulto4
-        ? `Semana ${weekNumber} • Escolha livre sem limite de músicas`
-        : `Semana ${weekNumber} • Atual: ${currentSong ? currentSong.title : 'Vazio'}`;
-
       document.getElementById('swapSearchInput').value = '';
-      renderSwapList(currentSong, isHino, isCulto3, allowAnyCategory);
+      renderSwapSuggestions(currentSong, isHino, isCulto3, allowAnyCategory);
 
       const modal = document.getElementById('swapModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-    }
-
-    function renderSwapList(currentSong, isHino, isCulto3, allowAnyCategory = false) {
-      const list = document.getElementById('swapSuggestionsList');
-      const query = (document.getElementById('swapSearchInput').value || '').trim().toLowerCase();
-      const chosenCat = allowAnyCategory ? document.getElementById('swapCategorySelect').value : 'all';
-
-      const items = state.songs
-        .filter((s) => {
-          if (allowAnyCategory) {
-            if (chosenCat !== 'all') return s.category === chosenCat;
-            return true;
-          }
-          return isHino ? s.category === 'hino' : s.category === 'louvor';
-        })
-        .filter((s) => {
-          if (!query) return true;
-          return `${s.title} ${s.tone || ''} ${s.version || ''} ${(s.tags || []).join(' ')}`.toLowerCase().includes(query);
-        })
-        .map((song) => {
-          let score = 0;
-          const hints = [];
-
-          if (isExcludedFromAuto(song)) {
-            score += 20;
-            hints.push('Fora da escala auto (escolha manual)');
-          }
-          if (isCulto3 && (song.tags || []).includes('primeira')) {
-            score -= 30;
-            hints.push('Tag primeira');
-          }
-          if (currentSong && song.tags) {
-            const shared = song.tags.filter((t) => (currentSong.tags || []).includes(t));
-            if (shared.length > 0) {
-              score -= shared.length * 10;
-              hints.push(`Tag ${shared.join(', ')}`);
-            }
-          }
-          if (currentSong && currentSong.tone && song.tone) {
-            const dist = toneDistance(currentSong.tone, song.tone);
-            if (dist <= 2) {
-              score -= (3 - dist) * 10;
-              hints.push(`Tom ${song.tone}`);
-            }
-          }
-          const wCount = getSongWeeks(song.id).length;
-          if (!isExcludedFromAuto(song) && wCount === 0) {
-            score -= 15;
-            hints.push('Pendente nos 3 meses');
-          } else {
-            score += wCount * 2;
-          }
-
-          return { song, score, hints };
-        })
-        .sort((a, b) => a.score - b.score || a.song.title.localeCompare(b.song.title));
-
-      list.innerHTML = '';
-      if (items.length === 0) {
-        list.innerHTML = `<div class="p-6 text-center text-xs text-slate-500 dark:text-slate-400">Nenhuma música encontrada no banco para este filtro.</div>`;
-        return;
-      }
-
-      items.forEach(({ song, hints }) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className =
-          'w-full text-left p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 border border-slate-200 dark:border-slate-700 transition flex items-center justify-between gap-3';
-
-        btn.innerHTML = `
-          <div class="min-w-0">
-            <p class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(song.title)}</p>
-            <div class="mt-1 flex flex-wrap items-center gap-1.5">
-              ${renderTagsHtml(song)}
-              ${hints.map((h) => `<span class="text-[11px] font-medium text-emerald-700 dark:text-emerald-300">• ${escapeHtml(h)}</span>`).join('')}
-            </div>
-          </div>
-          <span class="shrink-0 text-xs font-semibold text-indigo-600 dark:text-indigo-400">Escolher</span>
-        `;
-
-        btn.addEventListener('click', async () => {
-          if (!swapContext) return;
-          const week = state.weeks.find((w) => w.weekNumber === swapContext.weekNumber);
-          if (!week) return;
-
-          if (swapContext.section === 'culto1_louvor') {
-            week.culto1.louvores[swapContext.index] = song.id;
-            const sorted = sortSongsLiturgicalAndTonal(
-              week.culto1.louvores.map((id) => getSongById(id)).filter(Boolean)
-            );
-            week.culto1.louvores = sorted.map((s) => s.id);
-          } else if (swapContext.section === 'culto1_hino') {
-            week.culto1.hino = song.id;
-          } else if (swapContext.section === 'culto2_louvor') {
-            week.culto2.louvor = song.id;
-          } else if (swapContext.section === 'culto2_hino') {
-            week.culto2.hino = song.id;
-          } else if (swapContext.section === 'culto3_louvor') {
-            week.culto3.louvor = song.id;
-          } else if (swapContext.section === 'culto4_add') {
-            if (!week.culto4) week.culto4 = { enabled: true, musicas: [], equipe: [] };
-            week.culto4.enabled = true;
-            week.culto4.musicas.push(song.id);
-          } else if (swapContext.section === 'culto4_musica') {
-            if (!week.culto4) week.culto4 = { enabled: true, musicas: [], equipe: [] };
-            week.culto4.musicas[swapContext.index] = song.id;
-          }
-
-          await saveScheduleToFirestore();
-          const wasAdd4 = swapContext.section === 'culto4_add';
-          closeSwapModal();
-          renderAll();
-          showToast(wasAdd4 ? `Música adicionada ao ${getCultoName(4)}!` : 'Slot atualizado no banco!', 'success');
-        });
-
-        list.appendChild(btn);
-      });
+      setTimeout(() => document.getElementById('swapSearchInput').focus(), 20);
     }
 
     function closeSwapModal() {
@@ -2320,8 +2229,158 @@
       modal.classList.remove('flex');
     }
 
+    function renderSwapSuggestions(currentSong, isHino, isCulto3, allowAnyCategory) {
+      const list = document.getElementById('swapSuggestionsList');
+      const q = (document.getElementById('swapSearchInput').value || '').trim().toLowerCase();
+      const chosenCat = allowAnyCategory ? document.getElementById('swapCategorySelect').value : 'all';
+      const scheduledIds = getScheduledSongIds();
+
+      const candidates = state.songs.filter((s) => {
+        if (!allowAnyCategory) {
+          if (isHino && s.category !== 'hino') return false;
+          if (!isHino && s.category !== 'louvor') return false;
+        } else if (chosenCat !== 'all' && s.category !== chosenCat) {
+          return false;
+        }
+        if (q) {
+          const hay = `${s.title} ${s.tone || ''} ${s.version || ''} ${(s.tags || []).join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const scored = candidates.map((s) => {
+        let score = 0;
+        const reasons = [];
+        const excluded = isExcludedFromAuto(s);
+
+        if (!excluded && !scheduledIds.has(s.id)) {
+          score += 50;
+          reasons.push('Não escalada');
+        }
+        if (isCulto3 && (s.tags || []).includes('primeira')) {
+          score += 35;
+          reasons.push('Tag primeira');
+        }
+        if (currentSong) {
+          const commonTags = (s.tags || []).filter((t) => (currentSong.tags || []).includes(t));
+          if (commonTags.length > 0) {
+            score += commonTags.length * 10;
+            reasons.push(`Tag: ${commonTags.join(', ')}`);
+          }
+          const tDist = toneDistance(currentSong.tone, s.tone);
+          if (tDist <= 2) {
+            score += (3 - tDist) * 8;
+            reasons.push(`Tom próximo (${s.tone})`);
+          }
+        }
+        if (excluded) {
+          reasons.push('Fora da escala auto');
+        }
+
+        return { song: s, score, reasons };
+      });
+
+      scored.sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        const tagDiff = liturgicalOrderScore(a.song) - liturgicalOrderScore(b.song);
+        if (tagDiff !== 0) return tagDiff;
+        return a.song.title.localeCompare(b.song.title, 'pt-BR');
+      });
+
+      list.innerHTML = '';
+
+      if (scored.length === 0) {
+        list.innerHTML = `<div class="p-6 text-center text-sm text-slate-500 dark:text-slate-400">Nenhuma música encontrada.</div>`;
+        return;
+      }
+
+      scored.forEach(({ song, reasons }) => {
+        const isCurrent = currentSong && currentSong.id === song.id;
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = `w-full text-left p-3.5 rounded-xl border transition flex items-start justify-between gap-3 ${
+          isCurrent
+            ? 'bg-indigo-50/80 dark:bg-indigo-950/40 border-indigo-300 dark:border-indigo-700'
+            : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-700/80 hover:border-indigo-400 dark:hover:border-indigo-600'
+        }`;
+
+        item.innerHTML = `
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-sm font-bold text-slate-900 dark:text-white">${escapeHtml(song.title)}</span>
+              ${isCurrent ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-600 text-white">Atual</span>` : ''}
+            </div>
+            <div class="mt-1.5 flex flex-wrap gap-1.5">${renderTagsHtml(song)}</div>
+          </div>
+          <div class="text-right shrink-0 space-y-1">
+            ${reasons.map((r) => `<span class="block text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">${escapeHtml(r)}</span>`).join('')}
+          </div>
+        `;
+
+        item.addEventListener('click', () => applySongSwap(song.id));
+        list.appendChild(item);
+      });
+    }
+
+    async function applySongSwap(newSongId) {
+      if (!swapContext) return;
+      const { weekNumber, section, index } = swapContext;
+      const week = state.weeks.find((w) => w.weekNumber === weekNumber);
+      if (!week) return;
+
+      if (section === 'culto1_louvor') {
+        week.culto1.louvores[index] = newSongId;
+      } else if (section === 'culto1_hino') {
+        week.culto1.hino = newSongId;
+      } else if (section === 'culto2_louvor') {
+        week.culto2.louvor = newSongId;
+      } else if (section === 'culto2_hino') {
+        week.culto2.hino = newSongId;
+      } else if (section === 'culto3_louvor') {
+        week.culto3.louvor = newSongId;
+      } else if (section === 'culto4_musica') {
+        week.culto4.musicas[index] = newSongId;
+      } else if (section === 'culto4_add') {
+        if (!Array.isArray(week.culto4.musicas)) week.culto4.musicas = [];
+        week.culto4.musicas.push(newSongId);
+      }
+
+      const chosen = getSongById(newSongId);
+      closeSwapModal();
+      await saveScheduleToFirestore();
+      renderAll();
+      if (chosen) showToast(`Definida "${chosen.title}" e salva no banco!`, 'success');
+    }
+
+    // Modal Nova / Editar Música no Firestore
+    function buildTagCheckboxes(selectedTags = []) {
+      const box = document.getElementById('songTagsCheckboxes');
+      box.innerHTML = '';
+      AVAILABLE_TAGS.forEach((tag) => {
+        const checked = selectedTags.includes(tag);
+        const lbl = document.createElement('label');
+        lbl.className = `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer transition ${
+          checked
+            ? 'bg-indigo-600 text-white border-indigo-600'
+            : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+        }`;
+        lbl.innerHTML = `<input type="checkbox" value="${escapeHtml(tag)}" class="hidden" ${checked ? 'checked' : ''} /><span>${escapeHtml(tag)}</span>`;
+        lbl.addEventListener('click', (ev) => {
+          ev.preventDefault();
+          const inp = lbl.querySelector('input');
+          inp.checked = !inp.checked;
+          lbl.className = `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer transition ${
+            inp.checked
+              ? 'bg-indigo-600 text-white border-indigo-600'
+              : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+          }`;
+        });
+        box.appendChild(lbl);
+      });
+    }
+
     function openSongFormModal(song = null) {
-      const modal = document.getElementById('songFormModal');
       document.getElementById('songFormModalTitle').textContent = song ? 'Editar Música' : 'Nova Música';
       document.getElementById('songFormId').value = song ? song.id : '';
       document.getElementById('songTitleInput').value = song ? song.title : '';
@@ -2329,20 +2388,12 @@
       document.getElementById('songToneInput').value = song ? (song.tone || '') : '';
       document.getElementById('songVersionInput').value = song ? (song.version || '') : '';
       document.getElementById('songExcludedCheckbox').checked = song ? isExcludedFromAuto(song) : false;
+      buildTagCheckboxes(song ? (song.tags || []) : []);
 
-      const box = document.getElementById('songTagsCheckboxes');
-      box.innerHTML = '';
-      AVAILABLE_TAGS.forEach((tag) => {
-        const checked = song && Array.isArray(song.tags) && song.tags.includes(tag);
-        const lbl = document.createElement('label');
-        lbl.className =
-          'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer';
-        lbl.innerHTML = `<input type="checkbox" value="${tag}" class="accent-indigo-600 rounded" ${checked ? 'checked' : ''} /><span>${tag}</span>`;
-        box.appendChild(lbl);
-      });
-
+      const modal = document.getElementById('songFormModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      setTimeout(() => document.getElementById('songTitleInput').focus(), 20);
     }
 
     function closeSongFormModal() {
@@ -2351,230 +2402,226 @@
       modal.classList.remove('flex');
     }
 
-    async function handleSongSave(e) {
+    async function handleSongFormSubmit(e) {
       e.preventDefault();
       const id = document.getElementById('songFormId').value.trim();
       const title = document.getElementById('songTitleInput').value.trim();
       const category = document.getElementById('songCategorySelect').value;
       const tone = document.getElementById('songToneInput').value.trim();
       const version = document.getElementById('songVersionInput').value.trim();
-      const tags = Array.from(document.querySelectorAll('#songTagsCheckboxes input[type="checkbox"]:checked')).map((c) => c.value);
       const foraDasEscalas = document.getElementById('songExcludedCheckbox').checked;
+      const tags = Array.from(document.querySelectorAll('#songTagsCheckboxes input:checked')).map((i) => i.value);
 
       if (!title) return;
 
       const firestorePayload = {
         titulo: title,
-        versao: version,
-        tom: tone ? tone.toUpperCase() : null,
-        tags: tags.join(', '),
         categoria: category,
+        category,
+        tom: tone,
+        versao: version,
+        tags,
         foraDasEscalas,
-        fase: 'pronta',
-        criadoEm: new Date().toISOString().split('T')[0],
       };
 
       try {
         if (id) {
           await updateDoc(doc(db, 'musicas', id), firestorePayload);
-          const target = getSongById(id);
-          if (target) {
-            target.title = title;
-            target.category = category;
-            target.tone = tone ? tone.toUpperCase() : '';
-            target.version = version;
-            target.tags = tags;
-            target.foraDasEscalas = foraDasEscalas;
+          const idx = state.songs.findIndex((s) => s.id === id);
+          if (idx !== -1) {
+            state.songs[idx] = { ...state.songs[idx], title, category, tone, version, tags, foraDasEscalas };
           }
-          showToast('Música atualizada no Firestore!', 'success');
+          showToast(`"${title}" atualizada no Firestore!`, 'success');
         } else {
-          const docRef = await addDoc(musicasRef, firestorePayload);
+          const docRef = await addDoc(musicasRef, {
+            ...firestorePayload,
+            observacoes: '',
+            fase: 'pronta',
+            criadoEm: new Date().toISOString().split('T')[0],
+          });
           state.songs.push({
             id: docRef.id,
             title,
             category,
-            tone: tone ? tone.toUpperCase() : '',
+            tone,
             version,
+            observacoes: '',
+            fase: 'pronta',
             tags,
             foraDasEscalas,
           });
-          state.songs.sort((a, b) => a.title.localeCompare(b.title, 'pt-BR'));
-          showToast('Música cadastrada no Firestore!', 'success');
+          showToast(`"${title}" salva no Firestore!`, 'success');
         }
 
+        state.songs.sort((a, b) => a.title.localeCompare(b.title, 'pt-BR'));
         closeSongFormModal();
         renderAll();
       } catch (err) {
-        showToast(`Erro ao salvar música no banco: ${err.message}`, 'warning');
+        showToast(`Erro ao salvar no Firestore: ${err.message}`, 'warning');
       }
     }
 
-    function formatSongLine(s) {
-      if (!s) return '-';
-      const arr = [s.title];
-      if (s.tone) arr.push(`[Tom: ${s.tone}]`);
-      return arr.join(' ');
-    }
-
+    // Formatação de Texto e Compartilhamento no WhatsApp
     function formatRosterLines(week, cultoNum) {
       const roster = getCultoRoster(week, cultoNum);
       if (roster.length === 0) return [];
       return [
-        ``,
-        `*Equipe Escalada:*`,
+        `*Equipe (${getCultoName(cultoNum)}):*`,
         ...roster.map((r) => `• ${r.role}: ${r.name}`),
       ];
     }
 
-    function formatCultoPlainText(week, cultoNum) {
-      const cultoLabel = getCultoName(cultoNum);
-      const header = `*Semana ${week.weekNumber} — ${cultoLabel}*`;
-      const rosterLines = formatRosterLines(week, cultoNum);
-
-      if (cultoNum === 1) {
-        const louvores = (week.culto1.louvores || []).map((id) => getSongById(id));
-        const hino = getSongById(week.culto1.hino);
-        return [
-          header,
-          ...louvores.map((s, idx) => `${idx + 1}. ${formatSongLine(s)}`),
-          `Hino: ${formatSongLine(hino)}`,
-          ...rosterLines,
-        ].join('\n');
-      }
-      if (cultoNum === 2) {
-        const louvor = getSongById(week.culto2.louvor);
-        const hino = getSongById(week.culto2.hino);
-        return [
-          header,
-          `• Louvor: ${formatSongLine(louvor)}`,
-          `• Hino: ${formatSongLine(hino)}`,
-          ...rosterLines,
-        ].join('\n');
-      }
-      if (cultoNum === 3) {
-        const louvor = getSongById(week.culto3.louvor);
-        return [
-          header,
-          `• Louvor: ${formatSongLine(louvor)}`,
-          ...rosterLines,
-        ].join('\n');
-      }
-      const songs = (week.culto4?.musicas || []).map((id) => getSongById(id)).filter(Boolean);
-      return [
-        header,
-        ...(songs.length > 0 ? songs.map((s, idx) => `${idx + 1}. ${formatSongLine(s)}`) : ['• Sem músicas definidas']),
-        ...rosterLines,
-      ].join('\n');
-    }
-
-    function formatWeekPlainText(week) {
-      const c1Louvores = (week.culto1.louvores || []).map((id) => getSongById(id));
-      const c1Hino = getSongById(week.culto1.hino);
-      const c2Louvor = getSongById(week.culto2.louvor);
-      const c2Hino = getSongById(week.culto2.hino);
-      const c3Louvor = getSongById(week.culto3.louvor);
-
+    function formatCultoWhatsAppText(week, cultoNum) {
+      const month = Math.ceil(week.weekNumber / 4);
+      const cultoTitle = getCultoName(cultoNum);
       const lines = [
-        `Semana ${week.weekNumber} (Mês ${Math.ceil(week.weekNumber / 4)})`,
-        `${getCultoName(1)} (3 Louvores + 1 Hino):`,
-        ...c1Louvores.map((s, idx) => `  ${idx + 1}. ${formatSongLine(s)}`),
-        `  Hino: ${formatSongLine(c1Hino)}`,
-        `${getCultoName(2)} (2 Músicas):`,
-        `  - Louvor: ${formatSongLine(c2Louvor)}`,
-        `  - Hino: ${formatSongLine(c2Hino)}`,
-        `${getCultoName(3)} (1 Louvor):`,
-        `  - ${formatSongLine(c3Louvor)}`,
+        `*${cultoTitle} — Semana ${week.weekNumber} (Mês ${month})*`,
+        '',
       ];
 
-      if (week.culto4?.enabled) {
-        const c4Songs = (week.culto4.musicas || []).map((id) => getSongById(id)).filter(Boolean);
-        lines.push(`${getCultoName(4)}:`);
+      if (cultoNum === 1) {
+        const l1 = (week.culto1.louvores || []).map((id) => getSongById(id));
+        const h1 = getSongById(week.culto1.hino);
+        l1.forEach((s, idx) => {
+          if (s) lines.push(`${idx + 1}º Louvor: *${s.title}*${s.tone ? ` (Tom: ${s.tone})` : ''}`);
+        });
+        if (h1) lines.push(`Hino CC: *${h1.title}*${h1.tone ? ` (Tom: ${h1.tone})` : ''}`);
+      } else if (cultoNum === 2) {
+        const l2 = getSongById(week.culto2.louvor);
+        const h2 = getSongById(week.culto2.hino);
+        if (l2) lines.push(`Louvor: *${l2.title}*${l2.tone ? ` (Tom: ${l2.tone})` : ''}`);
+        if (h2) lines.push(`Hino CC: *${h2.title}*${h2.tone ? ` (Tom: ${h2.tone})` : ''}`);
+      } else if (cultoNum === 3) {
+        const l3 = getSongById(week.culto3.louvor);
+        if (l3) lines.push(`Louvor: *${l3.title}*${l3.tone ? ` (Tom: ${l3.tone})` : ''}`);
+      } else if (cultoNum === 4) {
+        const c4Songs = (week.culto4?.musicas || []).map((id) => getSongById(id)).filter(Boolean);
         if (c4Songs.length === 0) {
-          lines.push(`  - Sem músicas definidas`);
+          lines.push('_(Sem músicas cadastradas ainda)_');
         } else {
-          c4Songs.forEach((s, idx) => lines.push(`  ${idx + 1}. ${formatSongLine(s)}`));
+          c4Songs.forEach((s, idx) => {
+            lines.push(`${idx + 1}. *${s.title}*${s.tone ? ` (Tom: ${s.tone})` : ''}`);
+          });
         }
+      }
+
+      const rosterLines = formatRosterLines(week, cultoNum);
+      if (rosterLines.length > 0) {
+        lines.push('', ...rosterLines);
       }
 
       return lines.join('\n');
     }
 
-    function openDataModal(mode, cultoNum = null) {
-      dataModalMode = mode;
-      const modal = document.getElementById('dataModal');
-      const titleEl = document.getElementById('dataModalTitle');
-      const subEl = document.getElementById('dataModalSubtitle');
+    function openCultoWhatsAppModal(cultoNum) {
+      const week = state.weeks.find((w) => w.weekNumber === state.selectedWeek) || state.weeks[0];
+      const text = formatCultoWhatsAppText(week, cultoNum);
+      const encoded = encodeURIComponent(text);
+
+      dataModalMode = 'whatsapp-culto';
+      document.getElementById('dataModalTitle').textContent = `WhatsApp — ${getCultoName(cultoNum)} (Semana ${week.weekNumber})`;
+      document.getElementById('dataModalSubtitle').textContent = 'Revise a mensagem, copie ou clique em "Abrir no WhatsApp"';
       const ta = document.getElementById('dataModalTextarea');
-      const importBtn = document.getElementById('btnImportJsonConfirm');
-      const waLink = document.getElementById('btnModalWhatsAppLink');
+      ta.readOnly = false;
+      ta.value = text;
 
-      if (mode === 'json') {
-        titleEl.textContent = 'Exportar / Importar Escala (JSON)';
-        subEl.textContent = 'Copie o JSON para backup ou cole um JSON válido para atualizar a escala no Firestore.';
-        ta.readOnly = false;
-        ta.value = JSON.stringify(
-          { weeks: state.weeks, nomesCultos: state.cultoNames, rehearsalChecked: state.rehearsalChecked },
-          null,
-          2
-        );
-        importBtn.classList.remove('hidden');
-        waLink.classList.add('hidden');
-      } else if (mode === 'culto-whatsapp') {
-        const week = state.weeks.find((w) => w.weekNumber === state.selectedWeek);
-        const cLabel = getCultoName(cultoNum);
-        const msg = formatCultoPlainText(week, cultoNum);
-        titleEl.textContent = `Compartilhar ${cLabel} — Semana ${week.weekNumber}`;
-        subEl.textContent = `Músicas e equipe escalada de ${cLabel} da semana selecionada.`;
-        ta.readOnly = false;
-        ta.value = msg;
-        importBtn.classList.add('hidden');
-        waLink.classList.remove('hidden');
-        waLink.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
-      } else {
-        const week = state.weeks.find((w) => w.weekNumber === state.selectedWeek);
-        titleEl.textContent = `Resumo da Semana ${week.weekNumber}`;
-        subEl.textContent = 'Texto pronto para copiar e enviar para a equipe.';
-        ta.readOnly = true;
-        ta.value = formatWeekPlainText(week);
-        importBtn.classList.add('hidden');
-        waLink.classList.add('hidden');
-      }
+      const waBtn = document.getElementById('btnModalWhatsAppLink');
+      waBtn.href = `https://wa.me/?text=${encoded}`;
+      waBtn.classList.remove('hidden');
+      waBtn.classList.add('inline-flex');
+      document.getElementById('btnImportJsonConfirm').classList.add('hidden');
 
+      const modal = document.getElementById('dataModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
 
-    async function handleImportJson() {
-      try {
-        const raw = document.getElementById('dataModalTextarea').value;
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed.weeks) || parsed.weeks.length !== 12) {
-          showToast('JSON inválido: deve conter "weeks" com 12 semanas.', 'warning');
-          return;
+    function formatWeekText(week) {
+      const month = Math.ceil(week.weekNumber / 4);
+      const c1Name = getCultoName(1);
+      const c2Name = getCultoName(2);
+      const c3Name = getCultoName(3);
+      const c4Name = getCultoName(4);
+
+      const lines = [`*ESCALA — SEMANA ${week.weekNumber} (Mês ${month})*`, ''];
+      lines.push(`*${c1Name} (3 louvores + 1 hino):*`);
+      (week.culto1.louvores || []).forEach((id, i) => {
+        const s = getSongById(id);
+        if (s) lines.push(`${i + 1}. ${s.title}${s.tone ? ` [Tom: ${s.tone}]` : ''}`);
+      });
+      const h1 = getSongById(week.culto1.hino);
+      if (h1) lines.push(`Hino CC: ${h1.title}${h1.tone ? ` [Tom: ${h1.tone}]` : ''}`);
+      lines.push(...formatRosterLines(week, 1));
+
+      lines.push('', `*${c2Name} (2 músicas):*`);
+      const l2 = getSongById(week.culto2.louvor);
+      const h2 = getSongById(week.culto2.hino);
+      if (l2) lines.push(`- ${l2.title}${l2.tone ? ` [Tom: ${l2.tone}]` : ''}`);
+      if (h2) lines.push(`- ${h2.title}${h2.tone ? ` [Tom: ${h2.tone}]` : ''}`);
+      lines.push(...formatRosterLines(week, 2));
+
+      lines.push('', `*${c3Name} (1 louvor):*`);
+      const l3 = getSongById(week.culto3.louvor);
+      if (l3) lines.push(`- ${l3.title}${l3.tone ? ` [Tom: ${l3.tone}]` : ''}`);
+      lines.push(...formatRosterLines(week, 3));
+
+      if (week.culto4?.enabled) {
+        lines.push('', `*${c4Name} (Personalizado):*`);
+        const c4Songs = (week.culto4.musicas || []).map((id) => getSongById(id)).filter(Boolean);
+        if (c4Songs.length === 0) {
+          lines.push('- (Nenhuma música cadastrada)');
+        } else {
+          c4Songs.forEach((s, idx) => {
+            lines.push(`${idx + 1}. ${s.title}${s.tone ? ` [Tom: ${s.tone}]` : ''}`);
+          });
         }
-        state.weeks = sanitizeWeeksAgainstSongs(parsed.weeks, state.songs);
-        if (parsed.nomesCultos) {
-          state.cultoNames = normalizeCultoNames(parsed.nomesCultos);
-        }
-        state.rehearsalChecked = parsed.rehearsalChecked || {};
-        await saveScheduleToFirestore();
-        closeDataModal();
-        renderAll();
-        showToast('Escala importada e salva no Firestore!', 'success');
-      } catch (err) {
-        showToast('Erro ao interpretar JSON: verifique a sintaxe.', 'warning');
+        lines.push(...formatRosterLines(week, 4));
       }
+
+      const reh = getWeeklyRehearsalItems(week);
+      lines.push('', '*Ensaio da Semana (4 louvores + 1 hino):*');
+      reh.forEach(({ song, label }) => {
+        lines.push(`[ ] ${label}: ${song.title}${song.tone ? ` (${song.tone})` : ''}`);
+      });
+
+      return lines.join('\n');
     }
 
-    function copyModalTextarea() {
+    function openDataModal(mode) {
+      dataModalMode = mode;
+      const modal = document.getElementById('dataModal');
       const ta = document.getElementById('dataModalTextarea');
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('Conteúdo copiado!', 'success');
-      } catch (err) {
-        showToast('Não foi possível copiar.', 'warning');
+      const importBtn = document.getElementById('btnImportJsonConfirm');
+      const waBtn = document.getElementById('btnModalWhatsAppLink');
+
+      waBtn.classList.add('hidden');
+      waBtn.classList.remove('inline-flex');
+
+      if (mode === 'week-text') {
+        const week = state.weeks.find((w) => w.weekNumber === state.selectedWeek) || state.weeks[0];
+        document.getElementById('dataModalTitle').textContent = `Resumo da Semana ${week.weekNumber}`;
+        document.getElementById('dataModalSubtitle').textContent = 'Pronto para copiar e colar no WhatsApp da equipe';
+        ta.readOnly = false;
+        ta.value = formatWeekText(week);
+        importBtn.classList.add('hidden');
+      } else {
+        document.getElementById('dataModalTitle').textContent = 'Exportar / Importar JSON';
+        document.getElementById('dataModalSubtitle').textContent = 'Copie o JSON para backup ou cole um JSON válido e clique em "Importar JSON"';
+        ta.readOnly = false;
+        ta.value = JSON.stringify(
+          {
+            cultoNames: state.cultoNames,
+            weeks: state.weeks,
+            rehearsalChecked: state.rehearsalChecked,
+          },
+          null,
+          2
+        );
+        importBtn.classList.remove('hidden');
       }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     }
 
     function closeDataModal() {
@@ -2583,38 +2630,49 @@
       modal.classList.remove('flex');
     }
 
+    async function handleImportJson() {
+      try {
+        const raw = JSON.parse(document.getElementById('dataModalTextarea').value);
+        if (Array.isArray(raw.weeks) && raw.weeks.length === 12) {
+          state.weeks = sanitizeWeeksAgainstSongs(raw.weeks, state.songs);
+        }
+        if (raw.cultoNames || raw.nomesCultos) {
+          state.cultoNames = normalizeCultoNames(raw.cultoNames || raw.nomesCultos);
+        }
+        if (raw.rehearsalChecked && typeof raw.rehearsalChecked === 'object') {
+          state.rehearsalChecked = raw.rehearsalChecked;
+        }
+        await saveScheduleToFirestore();
+        closeDataModal();
+        renderAll();
+        showToast('Dados importados e salvos no Firestore!', 'success');
+      } catch (err) {
+        showToast(`JSON inválido: ${err.message}`, 'warning');
+      }
+    }
+
+    // Tema Claro / Escuro
     function initTheme() {
       const saved = localStorage.getItem(THEME_KEY);
-      applyTheme(saved ? saved === 'dark' : true);
+      const isDark = saved ? saved === 'dark' : true;
+      applyTheme(isDark);
     }
 
     function applyTheme(isDark) {
       document.documentElement.classList.toggle('dark', isDark);
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
       document.getElementById('iconSun').classList.toggle('hidden', !isDark);
       document.getElementById('iconMoon').classList.toggle('hidden', isDark);
-      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
     }
 
     function renderAll() {
-      const week = state.weeks.find((w) => w.weekNumber === state.selectedWeek) || state.weeks[0] || {
-        weekNumber: 1,
-        culto1: { louvores: [], hino: null, equipe: [] },
-        culto2: { louvor: null, hino: null, equipe: [] },
-        culto3: { louvor: null, equipe: [] },
-        culto4: { enabled: false, musicas: [], equipe: [] },
-      };
+      const week = state.weeks.find((w) => w.weekNumber === state.selectedWeek) || state.weeks[0];
       renderCoveragePanel();
       renderWeekTabs();
-      renderCultos(week);
-      renderRehearsalChecklist(week);
+      if (week) {
+        renderCultos(week);
+        renderRehearsalChecklist(week);
+      }
       renderRepertoireGrid();
     }
 
@@ -2633,43 +2691,48 @@
         renderAll();
       });
 
+      document.getElementById('btnToggleCulto4').addEventListener('click', enableOrFocusCulto4);
+      document.getElementById('btnAddCulto4Song').addEventListener('click', () => {
+        openSwapModal(state.selectedWeek, 'culto4_add', 0);
+      });
+      document.getElementById('btnRemoveCulto4').addEventListener('click', removeCulto4);
+
       document.querySelectorAll('.btn-rename-culto').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const cultoNum = Number(btn.getAttribute('data-rename-culto'));
-          openRenameCultoModal(cultoNum);
+          const num = Number(btn.getAttribute('data-rename-culto'));
+          openRenameCultoModal(num);
         });
       });
-
       document.getElementById('btnCloseRenameCultoModal').addEventListener('click', closeRenameCultoModal);
       document.getElementById('btnCancelRenameCulto').addEventListener('click', closeRenameCultoModal);
       document.getElementById('renameCultoForm').addEventListener('submit', handleRenameCultoSubmit);
       document.getElementById('btnResetCultoName').addEventListener('click', handleResetCultoName);
-
-      document.getElementById('btnToggleCulto4').addEventListener('click', enableOrFocusCulto4);
-      document.getElementById('btnRemoveCulto4').addEventListener('click', removeCulto4);
-      document.getElementById('btnAddCulto4Song').addEventListener('click', () => {
-        openSwapModal(state.selectedWeek, 'culto4_add', -1);
+      document.getElementById('renameCultoModal').addEventListener('click', (e) => {
+        if (e.target.id === 'renameCultoModal') closeRenameCultoModal();
       });
 
       document.querySelectorAll('.btn-share-culto').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const cultoNum = Number(btn.getAttribute('data-share-culto'));
-          openDataModal('culto-whatsapp', cultoNum);
+          const num = Number(btn.getAttribute('data-share-culto'));
+          openCultoWhatsAppModal(num);
         });
       });
 
       document.querySelectorAll('.btn-roster-culto').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const cultoNum = Number(btn.getAttribute('data-roster-culto'));
-          openRosterModal(cultoNum);
+          const num = Number(btn.getAttribute('data-roster-culto'));
+          openRosterModal(num);
         });
       });
 
       document.getElementById('btnOpenTeamModal').addEventListener('click', openTeamModal);
       document.getElementById('btnCloseTeamModal').addEventListener('click', closeTeamModal);
       document.getElementById('memberForm').addEventListener('submit', handleAddMember);
-      document.getElementById('memberRoleSelect').addEventListener('change', (ev) => {
-        document.getElementById('customRoleWrapper').classList.toggle('hidden', ev.target.value !== 'Outra');
+      document.getElementById('memberRoleSelect').addEventListener('change', (e) => {
+        document.getElementById('customRoleWrapper').classList.toggle('hidden', e.target.value !== 'Outra');
+      });
+      document.getElementById('teamModal').addEventListener('click', (e) => {
+        if (e.target.id === 'teamModal') closeTeamModal();
       });
 
       document.getElementById('btnCloseRosterModal').addEventListener('click', closeRosterModal);
@@ -2677,20 +2740,15 @@
       document.getElementById('btnRosterManageTeam').addEventListener('click', openTeamModal);
       document.getElementById('btnRosterShareWhatsApp').addEventListener('click', () => {
         if (!rosterContext) return;
-        const cultoNum = rosterContext.cultoNum;
+        const { cultoNum } = rosterContext;
         closeRosterModal();
-        openDataModal('culto-whatsapp', cultoNum);
+        openCultoWhatsAppModal(cultoNum);
       });
-
-      document.getElementById('dataModalTextarea').addEventListener('input', (ev) => {
-        if (dataModalMode === 'culto-whatsapp') {
-          document.getElementById('btnModalWhatsAppLink').href =
-            `https://wa.me/?text=${encodeURIComponent(ev.target.value)}`;
-        }
+      document.getElementById('rosterModal').addEventListener('click', (e) => {
+        if (e.target.id === 'rosterModal') closeRosterModal();
       });
 
       document.getElementById('btnAutoDistributePending').addEventListener('click', autoDistributePendingSongs);
-      document.getElementById('btnResetSchedule').addEventListener('click', () => resetScheduleToDefault(true));
 
       document.getElementById('btnClearRehearsalCheck').addEventListener('click', async () => {
         const prefix = `w${state.selectedWeek}-`;
@@ -2698,7 +2756,8 @@
           if (k.startsWith(prefix)) delete state.rehearsalChecked[k];
         });
         await saveScheduleToFirestore();
-        renderAll();
+        const week = state.weeks.find((w) => w.weekNumber === state.selectedWeek);
+        if (week) renderRehearsalChecklist(week);
         showToast('Checklist da semana limpo.', 'info');
       });
 
@@ -2706,43 +2765,71 @@
       document.getElementById('filterCategory').addEventListener('change', renderRepertoireGrid);
       document.getElementById('filterTag').addEventListener('change', renderRepertoireGrid);
 
-      document.getElementById('btnOpenAddSong').addEventListener('click', () => openSongFormModal(null));
-      document.getElementById('btnCloseSongFormModal').addEventListener('click', closeSongFormModal);
-      document.getElementById('btnCancelSongForm').addEventListener('click', closeSongFormModal);
-      document.getElementById('songForm').addEventListener('submit', handleSongSave);
-
       document.getElementById('btnCloseSwapModal').addEventListener('click', closeSwapModal);
-      const refreshSwapModal = () => {
+      document.getElementById('swapModal').addEventListener('click', (e) => {
+        if (e.target.id === 'swapModal') closeSwapModal();
+      });
+      const refreshSwapList = () => {
         if (!swapContext) return;
         const week = state.weeks.find((w) => w.weekNumber === swapContext.weekNumber);
         const isHino = swapContext.section === 'culto1_hino' || swapContext.section === 'culto2_hino';
         const isCulto3 = swapContext.section === 'culto3_louvor';
         const allowAnyCategory = swapContext.section === 'culto4_musica' || swapContext.section === 'culto4_add';
-        let currentSong = null;
-        if (swapContext.section === 'culto1_louvor') currentSong = getSongById(week.culto1.louvores[swapContext.index]);
-        if (swapContext.section === 'culto1_hino') currentSong = getSongById(week.culto1.hino);
-        if (swapContext.section === 'culto2_louvor') currentSong = getSongById(week.culto2.louvor);
-        if (swapContext.section === 'culto2_hino') currentSong = getSongById(week.culto2.hino);
-        if (swapContext.section === 'culto3_louvor') currentSong = getSongById(week.culto3.louvor);
-        if (swapContext.section === 'culto4_musica') currentSong = getSongById(week.culto4?.musicas?.[swapContext.index]);
-        renderSwapList(currentSong, isHino, isCulto3, allowAnyCategory);
+        let cur = null;
+        if (swapContext.section === 'culto1_louvor') cur = getSongById(week.culto1.louvores[swapContext.index]);
+        if (swapContext.section === 'culto1_hino') cur = getSongById(week.culto1.hino);
+        if (swapContext.section === 'culto2_louvor') cur = getSongById(week.culto2.louvor);
+        if (swapContext.section === 'culto2_hino') cur = getSongById(week.culto2.hino);
+        if (swapContext.section === 'culto3_louvor') cur = getSongById(week.culto3.louvor);
+        if (swapContext.section === 'culto4_musica') cur = getSongById(week.culto4?.musicas?.[swapContext.index]);
+        renderSwapSuggestions(cur, isHino, isCulto3, allowAnyCategory);
       };
-      document.getElementById('swapSearchInput').addEventListener('input', refreshSwapModal);
-      document.getElementById('swapCategorySelect').addEventListener('change', refreshSwapModal);
+      document.getElementById('swapSearchInput').addEventListener('input', refreshSwapList);
+      document.getElementById('swapCategorySelect').addEventListener('change', refreshSwapList);
 
-      document.getElementById('btnOpenJsonModal').addEventListener('click', () => openDataModal('json'));
-      document.getElementById('btnExportWeekText').addEventListener('click', () => openDataModal('text'));
+      document.getElementById('btnOpenAddSong').addEventListener('click', () => openSongFormModal(null));
+      document.getElementById('btnCloseSongFormModal').addEventListener('click', closeSongFormModal);
+      document.getElementById('btnCancelSongForm').addEventListener('click', closeSongFormModal);
+      document.getElementById('songForm').addEventListener('submit', handleSongFormSubmit);
+      document.getElementById('songFormModal').addEventListener('click', (e) => {
+        if (e.target.id === 'songFormModal') closeSongFormModal();
+      });
+
+      document.getElementById('btnOpenJsonModal').addEventListener('click', () => openDataModal('export-json'));
+      document.getElementById('btnExportWeekText').addEventListener('click', () => openDataModal('week-text'));
       document.getElementById('btnCloseDataModal').addEventListener('click', closeDataModal);
-      document.getElementById('btnCopyModalText').addEventListener('click', copyModalTextarea);
+      document.getElementById('dataModal').addEventListener('click', (e) => {
+        if (e.target.id === 'dataModal') closeDataModal();
+      });
       document.getElementById('btnImportJsonConfirm').addEventListener('click', handleImportJson);
+
+      document.getElementById('btnCopyModalText').addEventListener('click', async () => {
+        const txt = document.getElementById('dataModalTextarea').value;
+        try {
+          await navigator.clipboard.writeText(txt);
+          showToast('Copiado para a área de transferência!', 'success');
+        } catch {
+          document.getElementById('dataModalTextarea').select();
+          document.execCommand('copy');
+          showToast('Texto copiado!', 'success');
+        }
+      });
+
+      document.getElementById('btnResetSchedule').addEventListener('click', async () => {
+        if (confirm('Deseja resetar a escala para o padrão de 12 semanas? As músicas cadastradas no Firestore serão mantidas.')) {
+          await resetScheduleToDefault(true);
+        }
+      });
     }
 
-    window.addEventListener('DOMContentLoaded', async () => {
+    async function init() {
       initTheme();
       bindEvents();
       await loadFromFirestore();
       renderAll();
-    });
+    }
+
+    init();
   </script>
 </body>
 </html>

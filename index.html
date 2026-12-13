@@ -20,22 +20,7 @@
       },
     };
   </script>
-  <style>
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.35);
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(148, 163, 184, 0.55);
-    }
-  </style>
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased">
   <!-- Notificações / Toasts -->
@@ -158,7 +143,6 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <!-- Louvores -->
         <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Louvores</span>
@@ -173,7 +157,6 @@
           </div>
         </div>
 
-        <!-- Hinos CC -->
         <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Hinos Cantor Cristão</span>
@@ -188,7 +171,6 @@
           </div>
         </div>
 
-        <!-- Ensaio Semanal -->
         <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Ensaio da Semana</span>
@@ -204,7 +186,6 @@
         </div>
       </div>
 
-      <!-- Lista Visual de Músicas Pendentes (ainda não escaladas nas 12 semanas) -->
       <div id="pendingSongsPanel" class="pt-2 border-t border-slate-100 dark:border-slate-800">
         <div class="flex items-center justify-between gap-2 mb-2">
           <span class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
@@ -248,7 +229,7 @@
     <!-- Grade Principal: Cultos + Checklist Semanal de Ensaio -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <div class="lg:col-span-8 space-y-5">
-        <!-- Culto 1: 3 Louvores + 1 Hino -->
+        <!-- Culto 1 -->
         <article class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
             <div>
@@ -272,7 +253,6 @@
                 type="button"
                 data-roster-culto="1"
                 class="btn-roster-culto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white shadow-sm transition"
-                title="Escalar equipe (vocal, violão, teclado, etc.) para este culto"
               >
                 <span>Escalar Equipe</span>
               </button>
@@ -280,11 +260,7 @@
                 type="button"
                 data-share-culto="1"
                 class="btn-share-culto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition"
-                title="Compartilhar este culto da semana selecionada no WhatsApp"
               >
-                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M20.52 3.48A11.82 11.82 0 0012.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.95L0 24l6.31-1.66a11.85 11.85 0 005.76 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.42zM12.08 21.8a9.84 9.84 0 01-5.02-1.37l-.36-.21-3.75.98 1-3.65-.23-.38a9.84 9.84 0 01-1.51-5.26c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.89a9.81 9.81 0 012.89 6.99c0 5.45-4.43 9.88-9.88 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
-                </svg>
                 <span>WhatsApp</span>
               </button>
             </div>
@@ -295,7 +271,6 @@
 
         <!-- Culto 2 e Culto 3 -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <!-- Culto 2: 2 Músicas -->
           <article class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm flex flex-col">
             <div class="pb-3 mb-4 border-b border-slate-100 dark:border-slate-800 flex items-start justify-between gap-2">
               <div>
@@ -306,7 +281,6 @@
                     type="button"
                     data-rename-culto="2"
                     class="btn-rename-culto px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition"
-                    title="Renomear este culto"
                   >
                     Renomear
                   </button>
@@ -314,23 +288,10 @@
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">2 músicas • Repete 1 louvor e 1 hino do Culto 1 por padrão (ajustável)</p>
               </div>
               <div class="flex items-center gap-1.5 flex-wrap justify-end shrink-0">
-                <button
-                  type="button"
-                  data-roster-culto="2"
-                  class="btn-roster-culto px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white shadow-sm transition"
-                  title="Escalar equipe para este culto"
-                >
+                <button type="button" data-roster-culto="2" class="btn-roster-culto px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white shadow-sm transition">
                   <span>Equipe</span>
                 </button>
-                <button
-                  type="button"
-                  data-share-culto="2"
-                  class="btn-share-culto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition"
-                  title="Compartilhar este culto da semana selecionada no WhatsApp"
-                >
-                  <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M20.52 3.48A11.82 11.82 0 0012.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.95L0 24l6.31-1.66a11.85 11.85 0 005.76 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.42zM12.08 21.8a9.84 9.84 0 01-5.02-1.37l-.36-.21-3.75.98 1-3.65-.23-.38a9.84 9.84 0 01-1.51-5.26c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.89a9.81 9.81 0 012.89 6.99c0 5.45-4.43 9.88-9.88 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
-                  </svg>
+                <button type="button" data-share-culto="2" class="btn-share-culto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition">
                   <span>WhatsApp</span>
                 </button>
               </div>
@@ -339,7 +300,6 @@
             <div id="culto2RosterBox" class="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800"></div>
           </article>
 
-          <!-- Culto 3: 1 Louvor -->
           <article class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm flex flex-col">
             <div class="pb-3 mb-4 border-b border-slate-100 dark:border-slate-800 flex items-start justify-between gap-2">
               <div>
@@ -350,7 +310,6 @@
                     type="button"
                     data-rename-culto="3"
                     class="btn-rename-culto px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition"
-                    title="Renomear este culto"
                   >
                     Renomear
                   </button>
@@ -358,23 +317,10 @@
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">1 louvor • Prioriza louvores com tag <span class="font-semibold text-amber-600 dark:text-amber-400">primeira</span></p>
               </div>
               <div class="flex items-center gap-1.5 flex-wrap justify-end shrink-0">
-                <button
-                  type="button"
-                  data-roster-culto="3"
-                  class="btn-roster-culto px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white shadow-sm transition"
-                  title="Escalar equipe para este culto"
-                >
+                <button type="button" data-roster-culto="3" class="btn-roster-culto px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white shadow-sm transition">
                   <span>Equipe</span>
                 </button>
-                <button
-                  type="button"
-                  data-share-culto="3"
-                  class="btn-share-culto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition"
-                  title="Compartilhar este culto da semana selecionada no WhatsApp"
-                >
-                  <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M20.52 3.48A11.82 11.82 0 0012.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.95L0 24l6.31-1.66a11.85 11.85 0 005.76 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.42zM12.08 21.8a9.84 9.84 0 01-5.02-1.37l-.36-.21-3.75.98 1-3.65-.23-.38a9.84 9.84 0 01-1.51-5.26c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.89a9.81 9.81 0 012.89 6.99c0 5.45-4.43 9.88-9.88 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
-                  </svg>
+                <button type="button" data-share-culto="3" class="btn-share-culto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition">
                   <span>WhatsApp</span>
                 </button>
               </div>
@@ -384,7 +330,7 @@
           </article>
         </div>
 
-        <!-- Culto 4: Personalizado e sem limites de músicas -->
+        <!-- Culto 4 -->
         <article id="culto4Card" class="hidden rounded-2xl bg-white dark:bg-slate-900 border border-teal-300/80 dark:border-teal-800/80 p-5 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
             <div>
@@ -395,7 +341,6 @@
                   type="button"
                   data-rename-culto="4"
                   class="btn-rename-culto px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition"
-                  title="Renomear este culto"
                 >
                   Renomear
                 </button>
@@ -403,64 +348,36 @@
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Músicas ilimitadas • Escolha livremente quantos louvores ou hinos desejar e defina a equipe deste culto</p>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
-              <button
-                id="btnAddCulto4Song"
-                type="button"
-                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition"
-              >
+              <button id="btnAddCulto4Song" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition">
                 <span>+ Adicionar Música</span>
               </button>
-              <button
-                type="button"
-                data-roster-culto="4"
-                class="btn-roster-culto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white shadow-sm transition"
-                title="Escalar equipe para este culto"
-              >
+              <button type="button" data-roster-culto="4" class="btn-roster-culto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white shadow-sm transition">
                 <span>Escalar Equipe</span>
               </button>
-              <button
-                type="button"
-                data-share-culto="4"
-                class="btn-share-culto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition"
-                title="Compartilhar este culto da semana selecionada no WhatsApp"
-              >
-                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M20.52 3.48A11.82 11.82 0 0012.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.95L0 24l6.31-1.66a11.85 11.85 0 005.76 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.42zM12.08 21.8a9.84 9.84 0 01-5.02-1.37l-.36-.21-3.75.98 1-3.65-.23-.38a9.84 9.84 0 01-1.51-5.26c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.89a9.81 9.81 0 012.89 6.99c0 5.45-4.43 9.88-9.88 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
-                </svg>
+              <button type="button" data-share-culto="4" class="btn-share-culto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition">
                 <span>WhatsApp</span>
               </button>
-              <button
-                id="btnRemoveCulto4"
-                type="button"
-                class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60 transition"
-                title="Remover 4º culto desta semana"
-              >
+              <button id="btnRemoveCulto4" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60 transition">
                 Remover
               </button>
             </div>
           </div>
-
           <div id="culto4Slots" class="space-y-3"></div>
           <div id="culto4RosterBox" class="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800"></div>
         </article>
       </div>
 
-      <!-- Checklist de Ensaio Semanal (5 músicas: 4 louvores + 1 hino) -->
+      <!-- Checklist de Ensaio Semanal -->
       <aside class="lg:col-span-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm lg:sticky lg:top-20">
         <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
           <div>
             <h3 class="text-base font-bold">Checklist do Ensaio</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400">1 ensaio/semana • 5 músicas (4 louvores + 1 hino)</p>
           </div>
-          <button
-            id="btnClearRehearsalCheck"
-            type="button"
-            class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
-          >
+          <button id="btnClearRehearsalCheck" type="button" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
             Limpar
           </button>
         </div>
-
         <div id="rehearsalChecklist" class="space-y-2.5"></div>
       </aside>
     </div>
@@ -488,10 +405,7 @@
             </svg>
           </div>
 
-          <select
-            id="filterCategory"
-            class="px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          >
+          <select id="filterCategory" class="px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
             <option value="all">Todas as categorias</option>
             <option value="louvor">Apenas Louvores</option>
             <option value="hino">Apenas Hinos CC</option>
@@ -499,10 +413,7 @@
             <option value="unscheduled">Não escaladas nas 12 sem.</option>
           </select>
 
-          <select
-            id="filterTag"
-            class="px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          >
+          <select id="filterTag" class="px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
             <option value="all">Todas as tags</option>
             <option value="primeira">primeira</option>
             <option value="segunda">segunda</option>
@@ -519,7 +430,7 @@
     </section>
   </main>
 
-  <!-- Modal: Renomear Culto -->
+  <!-- Modais -->
   <div id="renameCultoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
     <div class="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
@@ -527,58 +438,25 @@
           <h3 id="renameCultoModalTitle" class="text-base sm:text-lg font-bold">Renomear Culto</h3>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Defina um nome personalizado para este culto</p>
         </div>
-        <button id="btnCloseRenameCultoModal" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+        <button id="btnCloseRenameCultoModal" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
       </div>
-
       <form id="renameCultoForm" class="p-5 space-y-4">
         <input type="hidden" id="renameCultoNumInput" />
         <div>
-          <label for="renameCultoNameInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
-            Nome do Culto *
-          </label>
-          <input
-            id="renameCultoNameInput"
-            type="text"
-            required
-            maxlength="60"
-            placeholder="Ex.: Culto da Família, Santa Ceia, Culto Jovem..."
-            class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          />
+          <label for="renameCultoNameInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">Nome do Culto *</label>
+          <input id="renameCultoNameInput" type="text" required maxlength="60" placeholder="Ex.: Culto da Família, Santa Ceia..." class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
-
         <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-          <button
-            id="btnResetCultoName"
-            type="button"
-            class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-          >
-            Restaurar padrão
-          </button>
+          <button id="btnResetCultoName" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Restaurar padrão</button>
           <div class="flex items-center gap-2">
-            <button
-              id="btnCancelRenameCulto"
-              type="button"
-              class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition"
-            >
-              Cancelar
-            </button>
-            <button
-              type="submit"
-              class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition"
-            >
-              Salvar Nome
-            </button>
+            <button id="btnCancelRenameCulto" type="button" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">Cancelar</button>
+            <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition">Salvar Nome</button>
           </div>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Modal: Cadastro de Integrantes da Equipe de Louvor -->
   <div id="teamModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
     <div class="w-full max-w-2xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
       <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
@@ -586,30 +464,16 @@
           <h3 class="text-base sm:text-lg font-bold">Equipe de Louvor (membrosEquipe)</h3>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Salvo no Firestore • Cadastre as pessoas e suas funções</p>
         </div>
-        <button id="btnCloseTeamModal" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+        <button id="btnCloseTeamModal" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
       </div>
-
       <form id="memberForm" class="p-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 grid grid-cols-1 sm:grid-cols-12 gap-2.5">
         <div class="sm:col-span-5">
           <label for="memberNameInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Nome *</label>
-          <input
-            id="memberNameInput"
-            type="text"
-            required
-            placeholder="Ex.: João Silva"
-            class="w-full px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-purple-500"
-          />
+          <input id="memberNameInput" type="text" required placeholder="Ex.: João Silva" class="w-full px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-purple-500" />
         </div>
         <div class="sm:col-span-4">
           <label for="memberRoleSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Função *</label>
-          <select
-            id="memberRoleSelect"
-            class="w-full px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-purple-500"
-          >
+          <select id="memberRoleSelect" class="w-full px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-purple-500">
             <option value="vocal">Vocal</option>
             <option value="violao">Violão</option>
             <option value="teclado">Teclado</option>
@@ -622,28 +486,16 @@
         </div>
         <div id="customRoleWrapper" class="sm:col-span-12 hidden">
           <label for="memberCustomRoleInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Especificar função</label>
-          <input
-            id="memberCustomRoleInput"
-            type="text"
-            placeholder="Ex.: mídia, som, cajón..."
-            class="w-full px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-purple-500"
-          />
+          <input id="memberCustomRoleInput" type="text" placeholder="Ex.: mídia, som, cajón..." class="w-full px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-purple-500" />
         </div>
         <div class="sm:col-span-3 flex items-end">
-          <button
-            type="submit"
-            class="w-full px-3.5 py-2 rounded-xl text-sm font-semibold bg-purple-600 hover:bg-purple-500 text-white shadow-sm transition"
-          >
-            Adicionar
-          </button>
+          <button type="submit" class="w-full px-3.5 py-2 rounded-xl text-sm font-semibold bg-purple-600 hover:bg-purple-500 text-white shadow-sm transition">Adicionar</button>
         </div>
       </form>
-
       <div id="teamMembersList" class="p-4 overflow-y-auto space-y-2 flex-1"></div>
     </div>
   </div>
 
-  <!-- Modal: Escalar Equipe para um Culto Específico -->
   <div id="rosterModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
     <div class="w-full max-w-2xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
       <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
@@ -651,46 +503,22 @@
           <h3 id="rosterModalTitle" class="text-base sm:text-lg font-bold">Escalar Equipe do Culto</h3>
           <p id="rosterModalSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
         </div>
-        <button id="btnCloseRosterModal" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+        <button id="btnCloseRosterModal" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
       </div>
-
       <div class="p-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 flex flex-wrap items-center justify-between gap-2">
         <span class="text-xs text-slate-600 dark:text-slate-300">Marque quem estará escalado neste culto e ajuste a função se necessário:</span>
-        <button
-          id="btnRosterManageTeam"
-          type="button"
-          class="text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline"
-        >
-          + Cadastrar nova pessoa
-        </button>
+        <button id="btnRosterManageTeam" type="button" class="text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">+ Cadastrar nova pessoa</button>
       </div>
-
       <div id="rosterAssignmentList" class="p-4 overflow-y-auto space-y-2.5 flex-1"></div>
-
       <div class="px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
-        <button
-          id="btnRosterShareWhatsApp"
-          type="button"
-          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition"
-        >
+        <button id="btnRosterShareWhatsApp" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition">
           <span>Salvar e Compartilhar no WhatsApp</span>
         </button>
-        <button
-          id="btnSaveRosterModal"
-          type="button"
-          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-purple-600 hover:bg-purple-500 text-white transition"
-        >
-          Concluir
-        </button>
+        <button id="btnSaveRosterModal" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-purple-600 hover:bg-purple-500 text-white transition">Concluir</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal: Trocar / Adicionar Música de um Slot -->
   <div id="swapModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
     <div class="w-full max-w-xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
       <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
@@ -698,148 +526,72 @@
           <h3 id="swapModalTitle" class="text-base sm:text-lg font-bold">Trocar Música do Slot</h3>
           <p id="swapModalContext" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
         </div>
-        <button id="btnCloseSwapModal" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+        <button id="btnCloseSwapModal" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
       </div>
-
       <div class="p-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 space-y-2">
-        <input
-          id="swapSearchInput"
-          type="text"
-          placeholder="Buscar por título, tag, tom ou versão..."
-          class="w-full px-3.5 py-2 rounded-xl text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-        />
+        <input id="swapSearchInput" type="text" placeholder="Buscar por título, tag, tom ou versão..." class="w-full px-3.5 py-2 rounded-xl text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         <div id="swapCategoryFilterRow" class="hidden items-center gap-2">
           <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Categoria:</span>
-          <select
-            id="swapCategorySelect"
-            class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700"
-          >
+          <select id="swapCategorySelect" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
             <option value="all">Louvores e Hinos CC</option>
             <option value="louvor">Apenas Louvores</option>
             <option value="hino">Apenas Hinos CC</option>
           </select>
         </div>
-        <p class="text-[11px] text-slate-500 dark:text-slate-400">
-          Escolha personalizada: músicas marcadas como "fora da escala automática" também podem ser selecionadas aqui.
-        </p>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400">Escolha personalizada: músicas marcadas como "fora da escala automática" também podem ser selecionadas aqui.</p>
       </div>
-
       <div id="swapSuggestionsList" class="p-4 overflow-y-auto space-y-2 flex-1"></div>
     </div>
   </div>
 
-  <!-- Modal: Adicionar / Editar Música -->
   <div id="songFormModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
     <div class="w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
         <h3 id="songFormModalTitle" class="text-base sm:text-lg font-bold">Nova Música</h3>
-        <button id="btnCloseSongFormModal" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+        <button id="btnCloseSongFormModal" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
       </div>
-
       <form id="songForm" class="p-5 space-y-4">
         <input type="hidden" id="songFormId" />
-
         <div>
-          <label for="songTitleInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
-            Título *
-          </label>
-          <input
-            id="songTitleInput"
-            type="text"
-            required
-            placeholder="Ex.: Grande é o Senhor ou CC 410 - Felicidade no Serviço"
-            class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          />
+          <label for="songTitleInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">Título *</label>
+          <input id="songTitleInput" type="text" required placeholder="Ex.: Grande é o Senhor ou CC 410" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
-
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="songCategorySelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
-              Categoria *
-            </label>
-            <select
-              id="songCategorySelect"
-              class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            >
+            <label for="songCategorySelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">Categoria *</label>
+            <select id="songCategorySelect" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <option value="louvor">Louvor</option>
               <option value="hino">Hino Cantor Cristão (CC)</option>
             </select>
           </div>
-
           <div>
-            <label for="songToneInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
-              Tom
-            </label>
-            <input
-              id="songToneInput"
-              type="text"
-              placeholder="Ex.: E, G, C, D, F, BM, A, DB CAPO 1 CASA C"
-              class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            />
+            <label for="songToneInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">Tom</label>
+            <input id="songToneInput" type="text" placeholder="Ex.: E, G, C, D, F, BM, A" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
         </div>
-
         <div>
-          <label for="songVersionInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
-            Versão / Observação
-          </label>
-          <input
-            id="songVersionInput"
-            type="text"
-            placeholder="Ex.: IPHALPA, Vineyard, Davi Sacer, Gabriela Rocha"
-            class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          />
+          <label for="songVersionInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">Versão / Observação</label>
+          <input id="songVersionInput" type="text" placeholder="Ex.: IPHALPA, Vineyard, Davi Sacer" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
-
         <div>
-          <span class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">
-            Tags
-          </span>
+          <span class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">Tags</span>
           <div id="songTagsCheckboxes" class="flex flex-wrap gap-2"></div>
         </div>
-
         <label class="flex items-start gap-3 p-3 rounded-xl bg-amber-50/80 dark:bg-amber-950/35 border border-amber-200/80 dark:border-amber-800/60 cursor-pointer">
-          <input
-            id="songExcludedCheckbox"
-            type="checkbox"
-            class="mt-0.5 w-4 h-4 accent-amber-600 rounded cursor-pointer"
-          />
+          <input id="songExcludedCheckbox" type="checkbox" class="mt-0.5 w-4 h-4 accent-amber-600 rounded cursor-pointer" />
           <div class="text-xs">
             <span class="font-bold text-amber-950 dark:text-amber-200 block">Deixar de fora das escalas automáticas</span>
-            <span class="text-amber-800/90 dark:text-amber-300/80">
-              Não entra na geração automática das 12 semanas nem no "Auto-completar", apenas quando você escolher manualmente.
-            </span>
+            <span class="text-amber-800/90 dark:text-amber-300/80">Não entra na geração automática das 12 semanas nem no "Auto-completar", apenas quando você escolher manualmente.</span>
           </div>
         </label>
-
         <div class="pt-2 flex items-center justify-end gap-2 border-t border-slate-100 dark:border-slate-800">
-          <button
-            id="btnCancelSongForm"
-            type="button"
-            class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition"
-          >
-            Cancelar
-          </button>
-          <button
-            type="submit"
-            class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition"
-          >
-            Salvar no Banco
-          </button>
+          <button id="btnCancelSongForm" type="button" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition">Salvar no Banco</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Modal: Exportar / Importar JSON ou Copiar/Compartilhar Texto -->
   <div id="dataModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
     <div class="w-full max-w-2xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
       <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
@@ -847,1989 +599,21 @@
           <h3 id="dataModalTitle" class="text-base sm:text-lg font-bold">Exportar / Importar JSON</h3>
           <p id="dataModalSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
         </div>
-        <button id="btnCloseDataModal" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+        <button id="btnCloseDataModal" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
       </div>
-
       <div class="p-4 flex-1 overflow-y-auto">
-        <textarea
-          id="dataModalTextarea"
-          rows="14"
-          class="w-full p-3 rounded-xl text-xs sm:text-sm font-mono bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-        ></textarea>
+        <textarea id="dataModalTextarea" rows="14" class="w-full p-3 rounded-xl text-xs sm:text-sm font-mono bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
       </div>
-
       <div class="px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-end gap-2">
-        <a
-          id="btnModalWhatsAppLink"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition"
-        >
+        <a id="btnModalWhatsAppLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition">
           <span>Abrir no WhatsApp</span>
         </a>
-        <button
-          id="btnCopyModalText"
-          type="button"
-          class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition"
-        >
-          Copiar Conteúdo
-        </button>
-        <button
-          id="btnImportJsonConfirm"
-          type="button"
-          class="hidden px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition"
-        >
-          Importar JSON
-        </button>
+        <button id="btnCopyModalText" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">Copiar Conteúdo</button>
+        <button id="btnImportJsonConfirm" type="button" class="hidden px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition">Importar JSON</button>
       </div>
     </div>
   </div>
 
-  <script type="module">
-    import { db } from './firebase-config.js';
-    import {
-      collection,
-      addDoc,
-      getDocs,
-      deleteDoc,
-      doc,
-      setDoc,
-      updateDoc,
-    } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
-
-    const THEME_KEY = 'controle_escala_louvor_theme_v1';
-    const AVAILABLE_TAGS = ['primeira', 'segunda', 'terceira', 'quarta', 'quinta', 'hino', 'ceia'];
-    const DEFAULT_ROLES = ['vocal', 'violao', 'teclado', 'baixo', 'bateria', 'guitarra', 'backing'];
-    const DEFAULT_CULTO_NAMES = {
-      1: 'Culto 1',
-      2: 'Culto 2',
-      3: 'Culto 3',
-      4: 'Culto 4',
-    };
-
-    const musicasRef = collection(db, 'musicas');
-    const membrosRef = collection(db, 'membrosEquipe');
-    const escalaDocRef = doc(db, 'escalas12Semanas', 'padrao');
-
-    const TONE_SEMITONES = {
-      'C': 0,
-      'C#': 1, 'DB': 1,
-      'DB, CAPO 1 CASA C': 2,
-      'D': 2, 'D MAIOR': 2,
-      'D#': 3, 'EB': 3,
-      'E': 4,
-      'F': 5,
-      'F#': 6, 'GB': 6,
-      'G': 7,
-      'G#': 8, 'AB': 8,
-      'A': 9,
-      'A#': 10, 'BB': 10,
-      'B': 11, 'BM': 2,
-    };
-
-    let state = {
-      songs: [],
-      weeks: [],
-      team: [],
-      cultoNames: { ...DEFAULT_CULTO_NAMES },
-      selectedWeek: 1,
-      rehearsalChecked: {},
-    };
-
-    let swapContext = null;
-    let rosterContext = null;
-    let dataModalMode = 'export-json';
-
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function getCultoName(cultoNum) {
-      const custom = String(state.cultoNames?.[cultoNum] || '').trim();
-      return custom || DEFAULT_CULTO_NAMES[cultoNum] || `Culto ${cultoNum}`;
-    }
-
-    function normalizeCultoNames(raw) {
-      const next = { ...DEFAULT_CULTO_NAMES };
-      if (raw && typeof raw === 'object') {
-        [1, 2, 3, 4].forEach((num) => {
-          const val = String(raw[num] ?? raw[`culto${num}`] ?? '').trim();
-          if (val) next[num] = val;
-        });
-      }
-      return next;
-    }
-
-    function isExcludedFromAuto(song) {
-      return Boolean(song?.foraDasEscalas);
-    }
-
-    function normalizeTags(rawTags) {
-      if (Array.isArray(rawTags)) {
-        return rawTags.map((t) => String(t).trim().toLowerCase()).filter((t) => AVAILABLE_TAGS.includes(t));
-      }
-      if (typeof rawTags === 'string') {
-        return rawTags
-          .split(',')
-          .map((t) => t.trim().toLowerCase())
-          .filter((t) => AVAILABLE_TAGS.includes(t));
-      }
-      return [];
-    }
-
-    function mapFirestoreSong(docSnap) {
-      const d = docSnap.data() || {};
-      const tags = normalizeTags(d.tags);
-      const isHino =
-        d.category === 'hino' ||
-        d.categoria === 'hino' ||
-        tags.includes('hino') ||
-        /^cc\s*\d+/i.test(String(d.titulo || d.title || '').trim());
-
-      return {
-        id: docSnap.id,
-        title: (d.titulo || d.title || '').trim() || 'Sem título',
-        category: isHino ? 'hino' : 'louvor',
-        tags,
-        tone: (d.tom || d.tone || '').trim(),
-        version: (d.versao || d.version || '').trim(),
-        observacoes: (d.observacoes || '').trim(),
-        fase: d.fase || 'pronta',
-        foraDasEscalas: Boolean(d.foraDasEscalas),
-      };
-    }
-
-    function mapFirestoreMember(docSnap) {
-      const d = docSnap.data() || {};
-      return {
-        id: docSnap.id,
-        name: (d.nome || d.name || '').trim() || 'Sem nome',
-        role: (d.funcao || d.role || 'vocal').trim() || 'vocal',
-        ativo: d.ativo !== false,
-      };
-    }
-
-    function getToneSemitone(toneStr) {
-      if (!toneStr) return null;
-      const up = toneStr.trim().toUpperCase();
-      if (TONE_SEMITONES[up] !== undefined) return TONE_SEMITONES[up];
-      const token = up.split(/[\s,/-]+/)[0];
-      return TONE_SEMITONES[token] !== undefined ? TONE_SEMITONES[token] : null;
-    }
-
-    function toneDistance(toneA, toneB) {
-      const sA = getToneSemitone(toneA);
-      const sB = getToneSemitone(toneB);
-      if (sA === null || sB === null) return 99;
-      const diff = Math.abs(sA - sB) % 12;
-      return diff > 6 ? 12 - diff : diff;
-    }
-
-    // Prioridade 1: sequência exata das tags:
-    // primeira (1), segunda (2), terceira (3), quarta (4), quinta (5), hino (6), ceia (7), sem tag / outras (8)
-    function liturgicalOrderScore(song) {
-      const tags = song.tags || [];
-      if (tags.includes('primeira')) return 1;
-      if (tags.includes('segunda')) return 2;
-      if (tags.includes('terceira')) return 3;
-      if (tags.includes('quarta')) return 4;
-      if (tags.includes('quinta')) return 5;
-      if (tags.includes('hino')) return 6;
-      if (tags.includes('ceia')) return 7;
-      return 8;
-    }
-
-    // Ordena estritamente pela sequência das tags primeiro; usa proximidade de tom como desempate
-    // e ordem alfabética como desempate final
-    function sortSongsLiturgicalAndTonal(songs) {
-      if (songs.length <= 1) return [...songs];
-      const pool = [...songs].sort((a, b) => {
-        const tagDiff = liturgicalOrderScore(a) - liturgicalOrderScore(b);
-        if (tagDiff !== 0) return tagDiff;
-        return a.title.localeCompare(b.title, 'pt-BR');
-      });
-
-      const ordered = [pool.shift()];
-
-      while (pool.length > 0) {
-        const prev = ordered[ordered.length - 1];
-        const minTagRank = Math.min(...pool.map((s) => liturgicalOrderScore(s)));
-        const topTagCandidates = pool.filter((s) => liturgicalOrderScore(s) === minTagRank);
-
-        let chosen = topTagCandidates[0];
-        let bestToneDist = Infinity;
-
-        topTagCandidates.forEach((cand) => {
-          const tDist = toneDistance(prev.tone, cand.tone);
-          const normDist = tDist === 99 ? 99 : tDist;
-          if (
-            normDist < bestToneDist ||
-            (normDist === bestToneDist && cand.title.localeCompare(chosen.title, 'pt-BR') < 0)
-          ) {
-            bestToneDist = normDist;
-            chosen = cand;
-          }
-        });
-
-        const idx = pool.findIndex((s) => s.id === chosen.id);
-        ordered.push(pool.splice(idx, 1)[0]);
-      }
-
-      return ordered;
-    }
-
-    function generateDefaultSchedule(songs) {
-      const eligible = songs.filter((s) => !isExcludedFromAuto(s));
-      const poolSongs = eligible.length > 0 ? eligible : songs;
-      const louvores = poolSongs.filter((s) => s.category === 'louvor');
-      const hinos = poolSongs.filter((s) => s.category === 'hino');
-
-      const usedLouvores = new Set();
-      const usedHinos = new Set();
-
-      const takeLouvor = (predicate = () => true) => {
-        const unused = louvores.find((s) => !usedLouvores.has(s.id) && predicate(s));
-        if (unused) {
-          usedLouvores.add(unused.id);
-          return unused.id;
-        }
-        const fallback = louvores.find(predicate) || louvores[0];
-        return fallback ? fallback.id : null;
-      };
-
-      const takeHino = () => {
-        const unused = hinos.find((h) => !usedHinos.has(h.id));
-        if (unused) {
-          usedHinos.add(unused.id);
-          return unused.id;
-        }
-        return hinos[0] ? hinos[0].id : null;
-      };
-
-      const weeks = [];
-      for (let w = 0; w < 12; w++) {
-        const l1 = takeLouvor();
-        const l2 = takeLouvor();
-        const l3 = takeLouvor();
-        const sortedC1Louvores = sortSongsLiturgicalAndTonal(
-          [l1, l2, l3].map((id) => poolSongs.find((s) => s.id === id)).filter(Boolean)
-        );
-        const c1LouvorIds = sortedC1Louvores.map((s) => s.id);
-        const c1HinoId = takeHino();
-
-        const c2LouvorId = c1LouvorIds[0] || takeLouvor();
-        const extraHino = hinos.find((h) => !usedHinos.has(h.id));
-        let c2HinoId = c1HinoId;
-        if (extraHino) {
-          usedHinos.add(extraHino.id);
-          c2HinoId = extraHino.id;
-        }
-
-        const anchorSong = poolSongs.find((s) => s.id === c1LouvorIds[0]);
-        const unusedPrimeira = louvores.find(
-          (s) => !usedLouvores.has(s.id) && (s.tags || []).includes('primeira')
-        );
-        let c3LouvorId;
-        if (unusedPrimeira) {
-          usedLouvores.add(unusedPrimeira.id);
-          c3LouvorId = unusedPrimeira.id;
-        } else {
-          const anyPrimeira = louvores
-            .filter((s) => (s.tags || []).includes('primeira'))
-            .sort((a, b) => toneDistance(anchorSong?.tone, a.tone) - toneDistance(anchorSong?.tone, b.tone));
-          c3LouvorId = anyPrimeira[0]?.id || takeLouvor();
-        }
-
-        weeks.push({
-          weekNumber: w + 1,
-          culto1: {
-            louvores: c1LouvorIds,
-            hino: c1HinoId,
-            equipe: [],
-          },
-          culto2: {
-            louvor: c2LouvorId,
-            hino: c2HinoId,
-            equipe: [],
-          },
-          culto3: {
-            louvor: c3LouvorId,
-            equipe: [],
-          },
-          culto4: {
-            enabled: false,
-            musicas: [],
-            equipe: [],
-          },
-        });
-      }
-
-      const remainingLouvores = louvores.filter((s) => !usedLouvores.has(s.id));
-      remainingLouvores.forEach((song, i) => {
-        const targetWeek = weeks[i % 12];
-        targetWeek.culto2.louvor = song.id;
-        usedLouvores.add(song.id);
-      });
-
-      return weeks;
-    }
-
-    function normalizeWeeksRoster(weeks) {
-      return (weeks || []).map((w, idx) => ({
-        weekNumber: w.weekNumber || idx + 1,
-        culto1: {
-          louvores: Array.isArray(w.culto1?.louvores) ? w.culto1.louvores : [],
-          hino: w.culto1?.hino || null,
-          equipe: Array.isArray(w.culto1?.equipe) ? w.culto1.equipe : [],
-        },
-        culto2: {
-          louvor: w.culto2?.louvor || null,
-          hino: w.culto2?.hino || null,
-          equipe: Array.isArray(w.culto2?.equipe) ? w.culto2.equipe : [],
-        },
-        culto3: {
-          louvor: w.culto3?.louvor || null,
-          equipe: Array.isArray(w.culto3?.equipe) ? w.culto3.equipe : [],
-        },
-        culto4: {
-          enabled: Boolean(w.culto4?.enabled),
-          musicas: Array.isArray(w.culto4?.musicas) ? w.culto4.musicas : [],
-          equipe: Array.isArray(w.culto4?.equipe) ? w.culto4.equipe : [],
-        },
-      }));
-    }
-
-    function sanitizeWeeksAgainstSongs(weeks, songs) {
-      const validIds = new Set(songs.map((s) => s.id));
-      const eligible = songs.filter((s) => !isExcludedFromAuto(s));
-      const fallbackLouvor =
-        eligible.find((s) => s.category === 'louvor')?.id ||
-        songs.find((s) => s.category === 'louvor')?.id ||
-        songs[0]?.id ||
-        null;
-      const fallbackHino =
-        eligible.find((s) => s.category === 'hino')?.id ||
-        songs.find((s) => s.category === 'hino')?.id ||
-        fallbackLouvor;
-
-      return normalizeWeeksRoster(weeks).map((w) => {
-        const l1 = (w.culto1.louvores || []).map((id) => (validIds.has(id) ? id : fallbackLouvor)).filter(Boolean);
-        while (l1.length < 3 && fallbackLouvor) l1.push(fallbackLouvor);
-
-        return {
-          ...w,
-          culto1: {
-            louvores: l1.slice(0, 3),
-            hino: validIds.has(w.culto1.hino) ? w.culto1.hino : fallbackHino,
-            equipe: w.culto1.equipe,
-          },
-          culto2: {
-            louvor: validIds.has(w.culto2.louvor) ? w.culto2.louvor : (l1[0] || fallbackLouvor),
-            hino: validIds.has(w.culto2.hino) ? w.culto2.hino : fallbackHino,
-            equipe: w.culto2.equipe,
-          },
-          culto3: {
-            louvor: validIds.has(w.culto3.louvor) ? w.culto3.louvor : fallbackLouvor,
-            equipe: w.culto3.equipe,
-          },
-          culto4: {
-            enabled: w.culto4.enabled,
-            musicas: (w.culto4.musicas || []).filter((id) => validIds.has(id)),
-            equipe: w.culto4.equipe,
-          },
-        };
-      });
-    }
-
-    async function saveScheduleToFirestore(notifyError = true) {
-      try {
-        await setDoc(escalaDocRef, {
-          weeks: state.weeks,
-          nomesCultos: state.cultoNames,
-          rehearsalChecked: state.rehearsalChecked,
-          atualizadoEm: new Date().toISOString(),
-        });
-      } catch (err) {
-        console.error('Erro ao salvar escala no Firestore:', err);
-        if (notifyError) showToast(`Erro ao salvar escala no banco: ${err.message}`, 'warning');
-      }
-    }
-
-    async function loadFromFirestore() {
-      try {
-        const [musicasSnap, membrosSnap, escalaSnap] = await Promise.all([
-          getDocs(musicasRef),
-          getDocs(membrosRef),
-          getDocs(collection(db, 'escalas12Semanas')),
-        ]);
-
-        state.songs = musicasSnap.docs
-          .map(mapFirestoreSong)
-          .sort((a, b) => a.title.localeCompare(b.title, 'pt-BR'));
-
-        state.team = membrosSnap.docs
-          .map(mapFirestoreMember)
-          .filter((m) => m.ativo)
-          .sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
-
-        const padraoDoc = escalaSnap.docs.find((d) => d.id === 'padrao');
-        const escalaData = padraoDoc ? padraoDoc.data() : null;
-
-        state.cultoNames = normalizeCultoNames(escalaData?.nomesCultos);
-
-        if (escalaData && Array.isArray(escalaData.weeks) && escalaData.weeks.length === 12) {
-          state.weeks = sanitizeWeeksAgainstSongs(escalaData.weeks, state.songs);
-          state.rehearsalChecked = escalaData.rehearsalChecked || {};
-        } else {
-          state.weeks = generateDefaultSchedule(state.songs);
-          state.rehearsalChecked = {};
-          if (state.songs.length > 0) {
-            await saveScheduleToFirestore(false);
-          }
-        }
-      } catch (err) {
-        console.error('Erro ao carregar dados do Firestore:', err);
-        showToast(`Erro ao conectar no Firestore: ${err.message}`, 'warning');
-      }
-    }
-
-    async function resetScheduleToDefault(notify = true) {
-      state.weeks = generateDefaultSchedule(state.songs);
-      state.selectedWeek = 1;
-      state.rehearsalChecked = {};
-      await saveScheduleToFirestore();
-      renderAll();
-      if (notify) showToast('Escala resetada para o padrão de 12 semanas (respeitando músicas fora da escala automática).', 'info');
-    }
-
-    async function autoDistributePendingSongs() {
-      const pending = getPendingSongs();
-      if (pending.length === 0) {
-        showToast('Não há músicas pendentes para distribuição automática.', 'info');
-        return;
-      }
-
-      let louvorCursor = 0;
-      let hinoCursor = 0;
-
-      pending.forEach((song) => {
-        if (song.category === 'hino') {
-          const week = state.weeks[hinoCursor % 12];
-          week.culto2.hino = song.id;
-          hinoCursor++;
-        } else {
-          const week = state.weeks[louvorCursor % 12];
-          if ((song.tags || []).includes('primeira')) {
-            week.culto3.louvor = song.id;
-          } else {
-            week.culto2.louvor = song.id;
-          }
-          louvorCursor++;
-        }
-      });
-
-      await saveScheduleToFirestore();
-      renderAll();
-      showToast(`${pending.length} música(s) pendente(s) distribuída(s) e salva(s) no banco!`, 'success');
-    }
-
-    function getScheduledSongIds() {
-      const ids = new Set();
-      state.weeks.forEach((w) => {
-        (w.culto1.louvores || []).forEach((id) => id && ids.add(id));
-        if (w.culto1.hino) ids.add(w.culto1.hino);
-        if (w.culto2.louvor) ids.add(w.culto2.louvor);
-        if (w.culto2.hino) ids.add(w.culto2.hino);
-        if (w.culto3.louvor) ids.add(w.culto3.louvor);
-        if (w.culto4?.enabled) {
-          (w.culto4.musicas || []).forEach((id) => id && ids.add(id));
-        }
-      });
-      return ids;
-    }
-
-    function getPendingSongs() {
-      const scheduled = getScheduledSongIds();
-      return state.songs.filter((s) => !isExcludedFromAuto(s) && !scheduled.has(s.id));
-    }
-
-    function getSongWeeks(songId) {
-      const list = [];
-      state.weeks.forEach((w) => {
-        const hit =
-          (w.culto1.louvores || []).includes(songId) ||
-          w.culto1.hino === songId ||
-          w.culto2.louvor === songId ||
-          w.culto2.hino === songId ||
-          w.culto3.louvor === songId ||
-          (w.culto4?.enabled && (w.culto4.musicas || []).includes(songId));
-        if (hit) list.push(w.weekNumber);
-      });
-      return list;
-    }
-
-    function getSongById(id) {
-      return state.songs.find((s) => s.id === id) || null;
-    }
-
-    function getMemberById(id) {
-      return state.team.find((m) => m.id === id) || null;
-    }
-
-    function getCultoRoster(week, cultoNum) {
-      const key = `culto${cultoNum}`;
-      const rawList = Array.isArray(week?.[key]?.equipe) ? week[key].equipe : [];
-      return rawList
-        .map((item) => {
-          const member = getMemberById(item.memberId);
-          if (!member) return null;
-          return {
-            memberId: member.id,
-            name: member.name,
-            role: (item.role || member.role || '').trim() || 'vocal',
-          };
-        })
-        .filter(Boolean);
-    }
-
-    function getWeeklyRehearsalItems(week) {
-      const louvorIds = [];
-      const addL = (id) => {
-        if (id && !louvorIds.includes(id) && louvorIds.length < 4) louvorIds.push(id);
-      };
-
-      (week.culto1.louvores || []).forEach(addL);
-      addL(week.culto3?.louvor);
-      addL(week.culto2?.louvor);
-
-      for (const s of state.songs) {
-        if (louvorIds.length >= 4) break;
-        if (s.category === 'louvor' && !isExcludedFromAuto(s)) addL(s.id);
-      }
-
-      const hinoId =
-        week.culto1?.hino ||
-        week.culto2?.hino ||
-        state.songs.find((s) => s.category === 'hino')?.id;
-
-      const items = [];
-      louvorIds.slice(0, 4).forEach((id, idx) => {
-        const song = getSongById(id);
-        if (song) items.push({ song, label: `Louvor ${idx + 1}` });
-      });
-      if (hinoId) {
-        const hinoSong = getSongById(hinoId);
-        if (hinoSong) items.push({ song: hinoSong, label: 'Hino CC' });
-      }
-      return items;
-    }
-
-    function showToast(msg, type = 'success') {
-      const container = document.getElementById('toastContainer');
-      const el = document.createElement('div');
-      const palette =
-        type === 'success'
-          ? 'bg-emerald-600 text-white'
-          : type === 'warning'
-          ? 'bg-amber-600 text-white'
-          : 'bg-slate-800 text-white dark:bg-slate-700';
-
-      el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium ${palette} transition-all duration-200`;
-      el.textContent = msg;
-      container.appendChild(el);
-
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(6px)';
-        setTimeout(() => el.remove(), 220);
-      }, 2800);
-    }
-
-    function renderTagsHtml(song) {
-      const badges = [];
-      if (isExcludedFromAuto(song)) {
-        badges.push(`<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-100 text-amber-900 dark:bg-amber-900/50 dark:text-amber-200">Fora da escala auto</span>`);
-      }
-      if (song.tone) {
-        badges.push(`<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-100 text-amber-900 dark:bg-amber-900/50 dark:text-amber-200">Tom: ${escapeHtml(song.tone)}</span>`);
-      }
-      if (song.tags && song.tags.length > 0) {
-        song.tags.forEach((t) => {
-          const cls =
-            t === 'primeira'
-              ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300'
-              : t === 'ceia'
-              ? 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-300'
-              : t === 'quarta' || t === 'quinta'
-              ? 'bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300'
-              : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300';
-          badges.push(`<span class="px-2 py-0.5 rounded-md text-[11px] font-medium ${cls}">${escapeHtml(t)}</span>`);
-        });
-      }
-      if (song.version) {
-        badges.push(`<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">${escapeHtml(song.version)}</span>`);
-      }
-      return badges.join('');
-    }
-
-    function renderCoveragePanel() {
-      const allLouvores = state.songs.filter((s) => s.category === 'louvor' && !isExcludedFromAuto(s));
-      const allHinos = state.songs.filter((s) => s.category === 'hino' && !isExcludedFromAuto(s));
-      const scheduledIds = getScheduledSongIds();
-
-      const lCount = allLouvores.filter((s) => scheduledIds.has(s.id)).length;
-      const lPct = allLouvores.length ? Math.round((lCount / allLouvores.length) * 100) : 0;
-
-      const hCount = allHinos.filter((s) => scheduledIds.has(s.id)).length;
-      const hPct = allHinos.length ? Math.round((hCount / allHinos.length) * 100) : 0;
-
-      document.getElementById('louvorCoverageCount').textContent = lCount;
-      document.getElementById('louvorCoverageTotal').textContent = `/ ${allLouvores.length} músicas`;
-      document.getElementById('louvorCoverageBadge').textContent = `${lPct}%`;
-      document.getElementById('louvorCoverageBar').style.width = `${lPct}%`;
-
-      document.getElementById('hinoCoverageCount').textContent = hCount;
-      document.getElementById('hinoCoverageTotal').textContent = `/ ${allHinos.length} hinos`;
-      document.getElementById('hinoCoverageBadge').textContent = `${hPct}%`;
-      document.getElementById('hinoCoverageBar').style.width = `${hPct}%`;
-
-      const pending = getPendingSongs();
-      document.getElementById('pendingSongsCount').textContent = pending.length;
-      const autoBtn = document.getElementById('btnAutoDistributePending');
-      autoBtn.disabled = pending.length === 0;
-
-      const chipsBox = document.getElementById('pendingSongsChips');
-      chipsBox.innerHTML = '';
-
-      if (state.songs.length === 0) {
-        chipsBox.innerHTML = `<span class="text-xs text-slate-500 dark:text-slate-400">Nenhuma música encontrada na coleção "musicas" do Firestore.</span>`;
-      } else if (pending.length === 0) {
-        chipsBox.innerHTML = `<span class="text-xs font-medium text-emerald-600 dark:text-emerald-400">100% das músicas ativas para escala já aparecem nas 12 semanas.</span>`;
-      } else {
-        pending.forEach((song) => {
-          const chip = document.createElement('button');
-          chip.type = 'button';
-          chip.className =
-            'px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 dark:hover:bg-amber-900/60 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800/60 transition';
-          chip.textContent = `${song.title} (${song.category === 'hino' ? 'CC' : 'Louvor'})`;
-          chip.title = `Alocar na Semana ${state.selectedWeek}`;
-          chip.addEventListener('click', () => allocateSongToSelectedWeek(song));
-          chipsBox.appendChild(chip);
-        });
-      }
-    }
-
-    async function allocateSongToSelectedWeek(song) {
-      const week = state.weeks.find((w) => w.weekNumber === state.selectedWeek);
-      if (!week) return;
-      if (song.category === 'hino') {
-        week.culto2.hino = song.id;
-      } else if ((song.tags || []).includes('primeira')) {
-        week.culto3.louvor = song.id;
-      } else {
-        week.culto2.louvor = song.id;
-      }
-      await saveScheduleToFirestore();
-      renderAll();
-      showToast(`"${song.title}" alocada na Semana ${week.weekNumber}.`, 'success');
-    }
-
-    function renderWeekTabs() {
-      const tabs = document.getElementById('weekTabs');
-      tabs.innerHTML = '';
-
-      state.weeks.forEach((w) => {
-        const active = w.weekNumber === state.selectedWeek;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `px-2.5 py-2 rounded-xl text-xs font-bold border transition ${
-          active
-            ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
-            : 'bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
-        }`;
-        btn.textContent = `Sem ${w.weekNumber}`;
-        btn.addEventListener('click', () => {
-          state.selectedWeek = w.weekNumber;
-          renderAll();
-        });
-        tabs.appendChild(btn);
-      });
-
-      const month = Math.ceil(state.selectedWeek / 4);
-      const c1Name = getCultoName(1);
-      const c2Name = getCultoName(2);
-      const c3Name = getCultoName(3);
-      const c4Name = getCultoName(4);
-
-      document.getElementById('selectedWeekTitle').textContent = `Semana ${state.selectedWeek} — Mês ${month}`;
-      document.getElementById('selectedWeekSubtitle').textContent =
-        `${c1Name}: 3 louvores + 1 hino • ${c2Name}: 2 músicas • ${c3Name}: 1 louvor • ${c4Name}: opcional`;
-      document.getElementById('headerTeamCount').textContent = state.team.length;
-      document.getElementById('repertoireTotalCount').textContent = state.songs.length;
-
-      const currentWeek = state.weeks.find((w) => w.weekNumber === state.selectedWeek) || state.weeks[0];
-      const btnC4 = document.getElementById('btnToggleCulto4');
-      if (currentWeek?.culto4?.enabled) {
-        btnC4.textContent = `${c4Name} Ativo (Rolar até ele)`;
-        btnC4.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-100 text-teal-800 dark:bg-teal-900/60 dark:text-teal-200 border border-teal-300 dark:border-teal-700 transition';
-      } else {
-        btnC4.textContent = `+ Criar ${c4Name}`;
-        btnC4.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-600 hover:bg-teal-500 text-white shadow-sm transition';
-      }
-    }
-
-    function buildSlotElement({ song, roleLabel, weekNumber, section, index, badgeText, onRemove }) {
-      const el = document.createElement('div');
-      el.className =
-        'p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 flex items-start justify-between gap-3 transition hover:border-indigo-300 dark:hover:border-indigo-700';
-
-      el.innerHTML = `
-        <div class="min-w-0 flex-1">
-          <div class="flex flex-wrap items-center gap-1.5 mb-1">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">${escapeHtml(roleLabel)}</span>
-            ${badgeText ? `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-200">${escapeHtml(badgeText)}</span>` : ''}
-          </div>
-          <p class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug">${song ? escapeHtml(song.title) : 'Não definida'}</p>
-          <div class="mt-2 flex flex-wrap gap-1.5">${song ? renderTagsHtml(song) : ''}</div>
-        </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button
-            type="button"
-            class="btn-swap px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition"
-          >
-            Trocar
-          </button>
-          ${
-            onRemove
-              ? `<button type="button" class="btn-remove-slot px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60 transition" title="Remover música">✕</button>`
-              : ''
-          }
-        </div>
-      `;
-
-      el.querySelector('.btn-swap').addEventListener('click', () => openSwapModal(weekNumber, section, index));
-      if (onRemove) {
-        el.querySelector('.btn-remove-slot').addEventListener('click', onRemove);
-      }
-      return el;
-    }
-
-    function renderCultoRosterBox(boxEl, week, cultoNum) {
-      const roster = getCultoRoster(week, cultoNum);
-      const cultoLabel = getCultoName(cultoNum);
-
-      if (roster.length === 0) {
-        boxEl.innerHTML = `
-          <div class="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-            <span>Nenhuma pessoa escalada para ${escapeHtml(cultoLabel)}.</span>
-            <button type="button" data-roster-culto="${cultoNum}" class="btn-roster-culto font-semibold text-purple-600 dark:text-purple-400 hover:underline">
-              Escalar agora
-            </button>
-          </div>
-        `;
-        boxEl.querySelectorAll('.btn-roster-culto').forEach((btn) => {
-          btn.addEventListener('click', () => openRosterModal(cultoNum));
-        });
-        return;
-      }
-
-      const chips = roster
-        .map(
-          (r) =>
-            `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-purple-50 dark:bg-purple-950/50 text-purple-900 dark:text-purple-200 border border-purple-200/80 dark:border-purple-800/60">
-              <strong class="font-bold text-purple-700 dark:text-purple-300">${escapeHtml(r.role)}:</strong>
-              <span>${escapeHtml(r.name)}</span>
-            </span>`
-        )
-        .join('');
-
-      boxEl.innerHTML = `
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Equipe Escalada (${roster.length})
-          </span>
-          <button type="button" data-roster-culto="${cultoNum}" class="btn-roster-culto text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">
-            Editar equipe
-          </button>
-        </div>
-        <div class="flex flex-wrap gap-1.5">${chips}</div>
-      `;
-      boxEl.querySelectorAll('.btn-roster-culto').forEach((btn) => {
-        btn.addEventListener('click', () => openRosterModal(cultoNum));
-      });
-    }
-
-    function renderCultos(week) {
-      document.getElementById('culto1Heading').textContent = getCultoName(1);
-      document.getElementById('culto2Heading').textContent = getCultoName(2);
-      document.getElementById('culto3Heading').textContent = getCultoName(3);
-      document.getElementById('culto4Heading').textContent = getCultoName(4);
-
-      const c1Box = document.getElementById('culto1Slots');
-      const c2Box = document.getElementById('culto2Slots');
-      const c3Box = document.getElementById('culto3Slots');
-      const c4Card = document.getElementById('culto4Card');
-      const c4Box = document.getElementById('culto4Slots');
-      c1Box.innerHTML = '';
-      c2Box.innerHTML = '';
-      c3Box.innerHTML = '';
-      c4Box.innerHTML = '';
-
-      const c1Louvores = (week.culto1.louvores || []).map((id) => getSongById(id));
-      const c1Hino = getSongById(week.culto1.hino);
-
-      const tones = [...c1Louvores, c1Hino].filter((s) => s && s.tone).map((s) => s.tone);
-      document.getElementById('culto1ToneSummary').textContent =
-        tones.length > 0 ? `Tons (desempate): ${tones.join(' → ')}` : 'Tons livres no ensaio';
-
-      c1Louvores.forEach((song, idx) => {
-        c1Box.appendChild(
-          buildSlotElement({
-            song,
-            roleLabel: `${idx + 1}º Louvor`,
-            weekNumber: week.weekNumber,
-            section: 'culto1_louvor',
-            index: idx,
-          })
-        );
-      });
-
-      c1Box.appendChild(
-        buildSlotElement({
-          song: c1Hino,
-          roleLabel: '4ª Música • Hino Cantor Cristão',
-          weekNumber: week.weekNumber,
-          section: 'culto1_hino',
-          index: 0,
-        })
-      );
-
-      const c2Louvor = getSongById(week.culto2.louvor);
-      const c2Hino = getSongById(week.culto2.hino);
-      const c1Label = getCultoName(1);
-      const isRepLouvor = c2Louvor && week.culto1.louvores.includes(c2Louvor.id);
-      const isRepHino = c2Hino && week.culto1.hino === c2Hino.id;
-
-      c2Box.appendChild(
-        buildSlotElement({
-          song: c2Louvor,
-          roleLabel: '1ª Música • Louvor',
-          weekNumber: week.weekNumber,
-          section: 'culto2_louvor',
-          index: 0,
-          badgeText: isRepLouvor ? `Repete ${c1Label}` : 'Ajuste',
-        })
-      );
-
-      c2Box.appendChild(
-        buildSlotElement({
-          song: c2Hino,
-          roleLabel: '2ª Música • Hino CC',
-          weekNumber: week.weekNumber,
-          section: 'culto2_hino',
-          index: 0,
-          badgeText: isRepHino ? `Repete ${c1Label}` : 'Hino CC',
-        })
-      );
-
-      const c3Louvor = getSongById(week.culto3.louvor);
-      const hasPrimeira = c3Louvor && (c3Louvor.tags || []).includes('primeira');
-      c3Box.appendChild(
-        buildSlotElement({
-          song: c3Louvor,
-          roleLabel: 'Louvor Único',
-          weekNumber: week.weekNumber,
-          section: 'culto3_louvor',
-          index: 0,
-          badgeText: hasPrimeira ? 'Tag: primeira' : 'Seleção automática',
-        })
-      );
-
-      if (week.culto4?.enabled) {
-        c4Card.classList.remove('hidden');
-        const c4Songs = (week.culto4.musicas || []).map((id) => getSongById(id));
-        if (c4Songs.length === 0) {
-          c4Box.innerHTML = `<div class="p-4 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400 text-center">Nenhuma música adicionada ainda neste culto. Clique em "+ Adicionar Música" para escolher quantas quiser.</div>`;
-        } else {
-          c4Songs.forEach((song, idx) => {
-            c4Box.appendChild(
-              buildSlotElement({
-                song,
-                roleLabel: `${idx + 1}ª Música • ${song?.category === 'hino' ? 'Hino CC' : 'Louvor'}`,
-                weekNumber: week.weekNumber,
-                section: 'culto4_musica',
-                index: idx,
-                onRemove: async () => {
-                  week.culto4.musicas.splice(idx, 1);
-                  await saveScheduleToFirestore();
-                  renderAll();
-                  showToast('Música removida do culto.', 'info');
-                },
-              })
-            );
-          });
-        }
-        renderCultoRosterBox(document.getElementById('culto4RosterBox'), week, 4);
-      } else {
-        c4Card.classList.add('hidden');
-      }
-
-      renderCultoRosterBox(document.getElementById('culto1RosterBox'), week, 1);
-      renderCultoRosterBox(document.getElementById('culto2RosterBox'), week, 2);
-      renderCultoRosterBox(document.getElementById('culto3RosterBox'), week, 3);
-    }
-
-    // Modal Renomear Culto
-    function openRenameCultoModal(cultoNum) {
-      const currentName = getCultoName(cultoNum);
-      document.getElementById('renameCultoNumInput').value = String(cultoNum);
-      document.getElementById('renameCultoModalTitle').textContent = `Renomear ${DEFAULT_CULTO_NAMES[cultoNum]}`;
-      const input = document.getElementById('renameCultoNameInput');
-      input.value = currentName;
-
-      const modal = document.getElementById('renameCultoModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      setTimeout(() => {
-        input.focus();
-        input.select();
-      }, 20);
-    }
-
-    function closeRenameCultoModal() {
-      const modal = document.getElementById('renameCultoModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    async function handleRenameCultoSubmit(e) {
-      e.preventDefault();
-      const cultoNum = Number(document.getElementById('renameCultoNumInput').value);
-      const rawName = document.getElementById('renameCultoNameInput').value.trim();
-      if (!cultoNum || !rawName) return;
-
-      state.cultoNames[cultoNum] = rawName;
-      await saveScheduleToFirestore();
-      closeRenameCultoModal();
-      renderAll();
-      showToast(`Culto atualizado para "${rawName}"!`, 'success');
-    }
-
-    async function handleResetCultoName() {
-      const cultoNum = Number(document.getElementById('renameCultoNumInput').value);
-      if (!cultoNum) return;
-      const def = DEFAULT_CULTO_NAMES[cultoNum];
-      state.cultoNames[cultoNum] = def;
-      document.getElementById('renameCultoNameInput').value = def;
-      await saveScheduleToFirestore();
-      closeRenameCultoModal();
-      renderAll();
-      showToast(`Nome restaurado para "${def}".`, 'info');
-    }
-
-    async function enableOrFocusCulto4() {
-      const week = state.weeks.find((w) => w.weekNumber === state.selectedWeek) || state.weeks[0];
-      const c4Name = getCultoName(4);
-      if (!week.culto4) {
-        week.culto4 = { enabled: true, musicas: [], equipe: [] };
-        await saveScheduleToFirestore();
-        renderAll();
-      } else if (!week.culto4.enabled) {
-        week.culto4.enabled = true;
-        await saveScheduleToFirestore();
-        renderAll();
-        showToast(`${c4Name} criado na Semana ${week.weekNumber}!`, 'success');
-      }
-      document.getElementById('culto4Card').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    async function removeCulto4() {
-      const week = state.weeks.find((w) => w.weekNumber === state.selectedWeek) || state.weeks[0];
-      const c4Name = getCultoName(4);
-      if (!week?.culto4) return;
-      week.culto4.enabled = false;
-      await saveScheduleToFirestore();
-      renderAll();
-      showToast(`${c4Name} ocultado/removido da Semana ${week.weekNumber}.`, 'info');
-    }
-
-    function renderRehearsalChecklist(week) {
-      const container = document.getElementById('rehearsalChecklist');
-      container.innerHTML = '';
-
-      const items = getWeeklyRehearsalItems(week);
-      let doneCount = 0;
-
-      items.forEach(({ song, label }) => {
-        const key = `w${week.weekNumber}-${song.id}`;
-        const checked = Boolean(state.rehearsalChecked[key]);
-        if (checked) doneCount++;
-
-        const lbl = document.createElement('label');
-        lbl.className = `flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition ${
-          checked
-            ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/70'
-            : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-700/80 hover:border-indigo-300 dark:hover:border-indigo-700'
-        }`;
-
-        lbl.innerHTML = `
-          <input type="checkbox" class="mt-1 w-4 h-4 accent-indigo-600 rounded cursor-pointer" ${checked ? 'checked' : ''} />
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">${escapeHtml(label)}</span>
-              ${song.tone ? `<span class="text-[11px] font-semibold text-amber-700 dark:text-amber-300">Tom: ${escapeHtml(song.tone)}</span>` : ''}
-            </div>
-            <p class="text-sm font-semibold ${checked ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-900 dark:text-white'}">${escapeHtml(song.title)}</p>
-          </div>
-        `;
-
-        lbl.querySelector('input[type="checkbox"]').addEventListener('change', async (ev) => {
-          state.rehearsalChecked[key] = ev.target.checked;
-          await saveScheduleToFirestore();
-          renderRehearsalChecklist(week);
-        });
-
-        container.appendChild(lbl);
-      });
-
-      const total = items.length || 5;
-      const pct = Math.round((doneCount / total) * 100);
-      document.getElementById('rehearsalBadge').textContent = `${doneCount} / ${total}`;
-      document.getElementById('rehearsalPct').textContent = `${pct}%`;
-      document.getElementById('rehearsalBar').style.width = `${pct}%`;
-    }
-
-    function renderRepertoireGrid() {
-      const grid = document.getElementById('repertoireGrid');
-      const q = (document.getElementById('searchRepertoire').value || '').trim().toLowerCase();
-      const cat = document.getElementById('filterCategory').value;
-      const tag = document.getElementById('filterTag').value;
-
-      const matches = state.songs.filter((song) => {
-        const weeks = getSongWeeks(song.id);
-        if (cat === 'louvor' && song.category !== 'louvor') return false;
-        if (cat === 'hino' && song.category !== 'hino') return false;
-        if (cat === 'excluded' && !isExcludedFromAuto(song)) return false;
-        if (cat === 'unscheduled' && (weeks.length > 0 || isExcludedFromAuto(song))) return false;
-
-        if (tag !== 'all' && !(song.tags || []).includes(tag)) return false;
-
-        if (q) {
-          const hay = `${song.title} ${song.tone || ''} ${song.version || ''} ${(song.tags || []).join(' ')}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
-      grid.innerHTML = '';
-
-      if (matches.length === 0) {
-        grid.innerHTML = `<div class="col-span-full p-8 text-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-sm text-slate-500 dark:text-slate-400">Nenhuma música corresponde ao filtro ou à coleção "musicas" do Firestore.</div>`;
-        return;
-      }
-
-      matches.forEach((song) => {
-        const weeks = getSongWeeks(song.id);
-        const excluded = isExcludedFromAuto(song);
-        const card = document.createElement('div');
-        card.className =
-          'p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 flex flex-col justify-between gap-3';
-
-        const statusBadge = excluded
-          ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 dark:bg-amber-900/50 dark:text-amber-200">Fora da escala auto</span>`
-          : weeks.length > 0
-          ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">Sem: ${weeks.join(', ')}</span>`
-          : `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-300">Pendente</span>`;
-
-        card.innerHTML = `
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <span class="text-[11px] font-bold uppercase tracking-wider ${song.category === 'hino' ? 'text-purple-600 dark:text-purple-400' : 'text-indigo-600 dark:text-indigo-400'}">
-                ${song.category === 'hino' ? 'Hino CC' : 'Louvor'}
-              </span>
-              ${statusBadge}
-            </div>
-            <p class="text-sm font-bold text-slate-900 dark:text-white">${escapeHtml(song.title)}</p>
-            <div class="mt-2 flex flex-wrap gap-1.5">${renderTagsHtml(song)}</div>
-          </div>
-          <div class="flex items-center justify-end pt-2 border-t border-slate-200/60 dark:border-slate-700/60">
-            <button type="button" class="btn-edit px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">
-              Editar
-            </button>
-          </div>
-        `;
-
-        card.querySelector('.btn-edit').addEventListener('click', () => openSongFormModal(song));
-        grid.appendChild(card);
-      });
-    }
-
-    // Modal Equipe (membrosEquipe no Firestore)
-    function openTeamModal() {
-      document.getElementById('memberNameInput').value = '';
-      document.getElementById('memberRoleSelect').value = 'vocal';
-      document.getElementById('memberCustomRoleInput').value = '';
-      document.getElementById('customRoleWrapper').classList.add('hidden');
-      renderTeamMembersList();
-      const modal = document.getElementById('teamModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeTeamModal() {
-      const modal = document.getElementById('teamModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      if (rosterContext) {
-        renderRosterAssignmentList(rosterContext.cultoNum);
-      }
-    }
-
-    function renderTeamMembersList() {
-      const list = document.getElementById('teamMembersList');
-      list.innerHTML = '';
-
-      if (state.team.length === 0) {
-        list.innerHTML = `<div class="p-6 text-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-xs sm:text-sm text-slate-500 dark:text-slate-400">Nenhum membro encontrado em "membrosEquipe". Cadastre acima para salvar no banco.</div>`;
-        return;
-      }
-
-      state.team.forEach((member) => {
-        const row = document.createElement('div');
-        row.className =
-          'p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between gap-3';
-
-        row.innerHTML = `
-          <div class="min-w-0">
-            <p class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(member.name)}</p>
-            <span class="inline-block mt-1 px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-200">${escapeHtml(member.role)}</span>
-          </div>
-          <button
-            type="button"
-            class="btn-remove-member px-2.5 py-1.5 rounded-lg text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition"
-          >
-            Excluir
-          </button>
-        `;
-
-        row.querySelector('.btn-remove-member').addEventListener('click', async () => {
-          if (!confirm(`Excluir "${member.name}" do banco de membros?`)) return;
-          try {
-            await deleteDoc(doc(db, 'membrosEquipe', member.id));
-            state.team = state.team.filter((m) => m.id !== member.id);
-            state.weeks.forEach((w) => {
-              ['culto1', 'culto2', 'culto3', 'culto4'].forEach((cKey) => {
-                if (Array.isArray(w[cKey]?.equipe)) {
-                  w[cKey].equipe = w[cKey].equipe.filter((entry) => entry.memberId !== member.id);
-                }
-              });
-            });
-            await saveScheduleToFirestore(false);
-            renderTeamMembersList();
-            renderAll();
-            showToast(`"${member.name}" excluído do banco.`, 'info');
-          } catch (err) {
-            showToast(`Erro ao excluir: ${err.message}`, 'warning');
-          }
-        });
-
-        list.appendChild(row);
-      });
-    }
-
-    async function handleAddMember(e) {
-      e.preventDefault();
-      const name = document.getElementById('memberNameInput').value.trim();
-      const roleSel = document.getElementById('memberRoleSelect').value;
-      const customRole = document.getElementById('memberCustomRoleInput').value.trim();
-      const role = roleSel === 'Outra' ? (customRole || 'equipe') : roleSel;
-
-      if (!name) return;
-
-      const payload = {
-        nome: name,
-        funcao: role,
-        ativo: true,
-        criadoEm: new Date().toISOString().split('T')[0],
-      };
-
-      try {
-        const docRef = await addDoc(membrosRef, payload);
-        state.team.push({ id: docRef.id, name, role, ativo: true });
-        state.team.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
-
-        document.getElementById('memberNameInput').value = '';
-        document.getElementById('memberCustomRoleInput').value = '';
-        renderTeamMembersList();
-        renderAll();
-        showToast(`${name} (${role}) salvo no Firestore!`, 'success');
-      } catch (err) {
-        showToast(`Erro ao salvar membro: ${err.message}`, 'warning');
-      }
-    }
-
-    // Modal Escalar Equipe para um Culto
-    function openRosterModal(cultoNum) {
-      const week = state.weeks.find((w) => w.weekNumber === state.selectedWeek) || state.weeks[0];
-      rosterContext = { weekNumber: week.weekNumber, cultoNum };
-
-      document.getElementById('rosterModalTitle').textContent = `Escalar Equipe — ${getCultoName(cultoNum)}`;
-      document.getElementById('rosterModalSubtitle').textContent = `Semana ${week.weekNumber} • Mês ${Math.ceil(week.weekNumber / 4)}`;
-      renderRosterAssignmentList(cultoNum);
-
-      const modal = document.getElementById('rosterModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeRosterModal() {
-      rosterContext = null;
-      const modal = document.getElementById('rosterModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function renderRosterAssignmentList(cultoNum) {
-      const box = document.getElementById('rosterAssignmentList');
-      const week = state.weeks.find((w) => w.weekNumber === state.selectedWeek) || state.weeks[0];
-      const cultoKey = `culto${cultoNum}`;
-      if (!week[cultoKey]) week[cultoKey] = { equipe: [] };
-      const assigned = Array.isArray(week[cultoKey]?.equipe) ? week[cultoKey].equipe : [];
-
-      box.innerHTML = '';
-
-      if (state.team.length === 0) {
-        box.innerHTML = `
-          <div class="p-6 text-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700 space-y-3">
-            <p class="text-sm text-slate-500 dark:text-slate-400">Nenhum membro encontrado em "membrosEquipe" no Firestore.</p>
-            <button id="btnEmptyRosterAdd" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white transition">
-              Cadastrar Membro no Banco
-            </button>
-          </div>
-        `;
-        box.querySelector('#btnEmptyRosterAdd').addEventListener('click', openTeamModal);
-        return;
-      }
-
-      state.team.forEach((member) => {
-        const existing = assigned.find((item) => item.memberId === member.id);
-        const isChecked = Boolean(existing);
-        const currentRole = existing ? existing.role : member.role;
-
-        const row = document.createElement('div');
-        row.className = `p-3 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 transition ${
-          isChecked
-            ? 'bg-purple-50/70 dark:bg-purple-950/30 border-purple-200 dark:border-purple-800/70'
-            : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-700/80'
-        }`;
-
-        const roleOptions = [...new Set([...DEFAULT_ROLES, member.role, currentRole])];
-        const optionsHtml = roleOptions
-          .map((r) => `<option value="${escapeHtml(r)}" ${r === currentRole ? 'selected' : ''}>${escapeHtml(r)}</option>`)
-          .join('');
-
-        row.innerHTML = `
-          <label class="flex items-center gap-3 cursor-pointer min-w-0 flex-1">
-            <input type="checkbox" class="chk-assign w-4 h-4 accent-purple-600 rounded cursor-pointer" ${isChecked ? 'checked' : ''} />
-            <span class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(member.name)}</span>
-          </label>
-          <div class="flex items-center gap-2">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Função:</span>
-            <select class="sel-role px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-              ${optionsHtml}
-            </select>
-          </div>
-        `;
-
-        const chk = row.querySelector('.chk-assign');
-        const sel = row.querySelector('.sel-role');
-
-        const syncAssignment = async () => {
-          const list = Array.isArray(week[cultoKey].equipe) ? [...week[cultoKey].equipe] : [];
-          const filtered = list.filter((item) => item.memberId !== member.id);
-          if (chk.checked) {
-            filtered.push({ memberId: member.id, role: sel.value });
-          }
-          week[cultoKey].equipe = filtered;
-          const rosterBox = document.getElementById(`culto${cultoNum}RosterBox`);
-          if (rosterBox) renderCultoRosterBox(rosterBox, week, cultoNum);
-          await saveScheduleToFirestore();
-        };
-
-        chk.addEventListener('change', syncAssignment);
-        sel.addEventListener('change', async () => {
-          if (!chk.checked) chk.checked = true;
-          await syncAssignment();
-        });
-
-        box.appendChild(row);
-      });
-    }
-
-    // Modal Trocar / Adicionar Música de um Slot (escolha personalizada)
-    function openSwapModal(weekNumber, section, index) {
-      const isAddCulto4 = section === 'culto4_add';
-      swapContext = { weekNumber, section, index };
-
-      const week = state.weeks.find((w) => w.weekNumber === weekNumber);
-      const isHino = section === 'culto1_hino' || section === 'culto2_hino';
-      const isCulto3 = section === 'culto3_louvor';
-      const allowAnyCategory = section === 'culto4_musica' || section === 'culto4_add';
-
-      let currentSong = null;
-      if (section === 'culto1_louvor') currentSong = getSongById(week.culto1.louvores[index]);
-      if (section === 'culto1_hino') currentSong = getSongById(week.culto1.hino);
-      if (section === 'culto2_louvor') currentSong = getSongById(week.culto2.louvor);
-      if (section === 'culto2_hino') currentSong = getSongById(week.culto2.hino);
-      if (section === 'culto3_louvor') currentSong = getSongById(week.culto3.louvor);
-      if (section === 'culto4_musica') currentSong = getSongById(week.culto4?.musicas?.[index]);
-
-      const c4Name = getCultoName(4);
-      document.getElementById('swapModalTitle').textContent = isAddCulto4
-        ? `Adicionar Música ao ${c4Name}`
-        : `Trocar Música • ${currentSong ? currentSong.title : 'Slot'}`;
-      document.getElementById('swapModalContext').textContent = `Semana ${weekNumber} • ${
-        allowAnyCategory ? 'Escolha livre (Louvor ou Hino CC)' : isHino ? 'Categoria: Hino CC' : 'Categoria: Louvor'
-      }`;
-
-      const filterRow = document.getElementById('swapCategoryFilterRow');
-      const catSelect = document.getElementById('swapCategorySelect');
-      if (allowAnyCategory) {
-        filterRow.classList.remove('hidden');
-        filterRow.classList.add('flex');
-        catSelect.value = 'all';
-      } else {
-        filterRow.classList.add('hidden');
-        filterRow.classList.remove('flex');
-      }
-
-      document.getElementById('swapSearchInput').value = '';
-      renderSwapSuggestions(currentSong, isHino, isCulto3, allowAnyCategory);
-
-      const modal = document.getElementById('swapModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      setTimeout(() => document.getElementById('swapSearchInput').focus(), 20);
-    }
-
-    function closeSwapModal() {
-      swapContext = null;
-      const modal = document.getElementById('swapModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function renderSwapSuggestions(currentSong, isHino, isCulto3, allowAnyCategory) {
-      const list = document.getElementById('swapSuggestionsList');
-      const q = (document.getElementById('swapSearchInput').value || '').trim().toLowerCase();
-      const chosenCat = allowAnyCategory ? document.getElementById('swapCategorySelect').value : 'all';
-      const scheduledIds = getScheduledSongIds();
-
-      const candidates = state.songs.filter((s) => {
-        if (!allowAnyCategory) {
-          if (isHino && s.category !== 'hino') return false;
-          if (!isHino && s.category !== 'louvor') return false;
-        } else if (chosenCat !== 'all' && s.category !== chosenCat) {
-          return false;
-        }
-        if (q) {
-          const hay = `${s.title} ${s.tone || ''} ${s.version || ''} ${(s.tags || []).join(' ')}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
-      const scored = candidates.map((s) => {
-        let score = 0;
-        const reasons = [];
-        const excluded = isExcludedFromAuto(s);
-
-        if (!excluded && !scheduledIds.has(s.id)) {
-          score += 50;
-          reasons.push('Não escalada');
-        }
-        if (isCulto3 && (s.tags || []).includes('primeira')) {
-          score += 35;
-          reasons.push('Tag primeira');
-        }
-        if (currentSong) {
-          const commonTags = (s.tags || []).filter((t) => (currentSong.tags || []).includes(t));
-          if (commonTags.length > 0) {
-            score += commonTags.length * 10;
-            reasons.push(`Tag: ${commonTags.join(', ')}`);
-          }
-          const tDist = toneDistance(currentSong.tone, s.tone);
-          if (tDist <= 2) {
-            score += (3 - tDist) * 8;
-            reasons.push(`Tom próximo (${s.tone})`);
-          }
-        }
-        if (excluded) {
-          reasons.push('Fora da escala auto');
-        }
-
-        return { song: s, score, reasons };
-      });
-
-      scored.sort((a, b) => {
-        if (b.score !== a.score) return b.score - a.score;
-        const tagDiff = liturgicalOrderScore(a.song) - liturgicalOrderScore(b.song);
-        if (tagDiff !== 0) return tagDiff;
-        return a.song.title.localeCompare(b.song.title, 'pt-BR');
-      });
-
-      list.innerHTML = '';
-
-      if (scored.length === 0) {
-        list.innerHTML = `<div class="p-6 text-center text-sm text-slate-500 dark:text-slate-400">Nenhuma música encontrada.</div>`;
-        return;
-      }
-
-      scored.forEach(({ song, reasons }) => {
-        const isCurrent = currentSong && currentSong.id === song.id;
-        const item = document.createElement('button');
-        item.type = 'button';
-        item.className = `w-full text-left p-3.5 rounded-xl border transition flex items-start justify-between gap-3 ${
-          isCurrent
-            ? 'bg-indigo-50/80 dark:bg-indigo-950/40 border-indigo-300 dark:border-indigo-700'
-            : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-700/80 hover:border-indigo-400 dark:hover:border-indigo-600'
-        }`;
-
-        item.innerHTML = `
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="text-sm font-bold text-slate-900 dark:text-white">${escapeHtml(song.title)}</span>
-              ${isCurrent ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-600 text-white">Atual</span>` : ''}
-            </div>
-            <div class="mt-1.5 flex flex-wrap gap-1.5">${renderTagsHtml(song)}</div>
-          </div>
-          <div class="text-right shrink-0 space-y-1">
-            ${reasons.map((r) => `<span class="block text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">${escapeHtml(r)}</span>`).join('')}
-          </div>
-        `;
-
-        item.addEventListener('click', () => applySongSwap(song.id));
-        list.appendChild(item);
-      });
-    }
-
-    async function applySongSwap(newSongId) {
-      if (!swapContext) return;
-      const { weekNumber, section, index } = swapContext;
-      const week = state.weeks.find((w) => w.weekNumber === weekNumber);
-      if (!week) return;
-
-      if (section === 'culto1_louvor') {
-        week.culto1.louvores[index] = newSongId;
-      } else if (section === 'culto1_hino') {
-        week.culto1.hino = newSongId;
-      } else if (section === 'culto2_louvor') {
-        week.culto2.louvor = newSongId;
-      } else if (section === 'culto2_hino') {
-        week.culto2.hino = newSongId;
-      } else if (section === 'culto3_louvor') {
-        week.culto3.louvor = newSongId;
-      } else if (section === 'culto4_musica') {
-        week.culto4.musicas[index] = newSongId;
-      } else if (section === 'culto4_add') {
-        if (!Array.isArray(week.culto4.musicas)) week.culto4.musicas = [];
-        week.culto4.musicas.push(newSongId);
-      }
-
-      const chosen = getSongById(newSongId);
-      closeSwapModal();
-      await saveScheduleToFirestore();
-      renderAll();
-      if (chosen) showToast(`Definida "${chosen.title}" e salva no banco!`, 'success');
-    }
-
-    // Modal Nova / Editar Música no Firestore
-    function buildTagCheckboxes(selectedTags = []) {
-      const box = document.getElementById('songTagsCheckboxes');
-      box.innerHTML = '';
-      AVAILABLE_TAGS.forEach((tag) => {
-        const checked = selectedTags.includes(tag);
-        const lbl = document.createElement('label');
-        lbl.className = `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer transition ${
-          checked
-            ? 'bg-indigo-600 text-white border-indigo-600'
-            : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-        }`;
-        lbl.innerHTML = `<input type="checkbox" value="${escapeHtml(tag)}" class="hidden" ${checked ? 'checked' : ''} /><span>${escapeHtml(tag)}</span>`;
-        lbl.addEventListener('click', (ev) => {
-          ev.preventDefault();
-          const inp = lbl.querySelector('input');
-          inp.checked = !inp.checked;
-          lbl.className = `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer transition ${
-            inp.checked
-              ? 'bg-indigo-600 text-white border-indigo-600'
-              : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-          }`;
-        });
-        box.appendChild(lbl);
-      });
-    }
-
-    function openSongFormModal(song = null) {
-      document.getElementById('songFormModalTitle').textContent = song ? 'Editar Música' : 'Nova Música';
-      document.getElementById('songFormId').value = song ? song.id : '';
-      document.getElementById('songTitleInput').value = song ? song.title : '';
-      document.getElementById('songCategorySelect').value = song ? song.category : 'louvor';
-      document.getElementById('songToneInput').value = song ? (song.tone || '') : '';
-      document.getElementById('songVersionInput').value = song ? (song.version || '') : '';
-      document.getElementById('songExcludedCheckbox').checked = song ? isExcludedFromAuto(song) : false;
-      buildTagCheckboxes(song ? (song.tags || []) : []);
-
-      const modal = document.getElementById('songFormModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      setTimeout(() => document.getElementById('songTitleInput').focus(), 20);
-    }
-
-    function closeSongFormModal() {
-      const modal = document.getElementById('songFormModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    async function handleSongFormSubmit(e) {
-      e.preventDefault();
-      const id = document.getElementById('songFormId').value.trim();
-      const title = document.getElementById('songTitleInput').value.trim();
-      const category = document.getElementById('songCategorySelect').value;
-      const tone = document.getElementById('songToneInput').value.trim();
-      const version = document.getElementById('songVersionInput').value.trim();
-      const foraDasEscalas = document.getElementById('songExcludedCheckbox').checked;
-      const tags = Array.from(document.querySelectorAll('#songTagsCheckboxes input:checked')).map((i) => i.value);
-
-      if (!title) return;
-
-      const firestorePayload = {
-        titulo: title,
-        categoria: category,
-        category,
-        tom: tone,
-        versao: version,
-        tags,
-        foraDasEscalas,
-      };
-
-      try {
-        if (id) {
-          await updateDoc(doc(db, 'musicas', id), firestorePayload);
-          const idx = state.songs.findIndex((s) => s.id === id);
-          if (idx !== -1) {
-            state.songs[idx] = { ...state.songs[idx], title, category, tone, version, tags, foraDasEscalas };
-          }
-          showToast(`"${title}" atualizada no Firestore!`, 'success');
-        } else {
-          const docRef = await addDoc(musicasRef, {
-            ...firestorePayload,
-            observacoes: '',
-            fase: 'pronta',
-            criadoEm: new Date().toISOString().split('T')[0],
-          });
-          state.songs.push({
-            id: docRef.id,
-            title,
-            category,
-            tone,
-            version,
-            observacoes: '',
-            fase: 'pronta',
-            tags,
-            foraDasEscalas,
-          });
-          showToast(`"${title}" salva no Firestore!`, 'success');
-        }
-
-        state.songs.sort((a, b) => a.title.localeCompare(b.title, 'pt-BR'));
-        closeSongFormModal();
-        renderAll();
-      } catch (err) {
-        showToast(`Erro ao salvar no Firestore: ${err.message}`, 'warning');
-      }
-    }
-
-    // Formatação de Texto e Compartilhamento no WhatsApp
-    function formatRosterLines(week, cultoNum) {
-      const roster = getCultoRoster(week, cultoNum);
-      if (roster.length === 0) return [];
-      return [
-        `*Equipe (${getCultoName(cultoNum)}):*`,
-        ...roster.map((r) => `• ${r.role}: ${r.name}`),
-      ];
-    }
-
-    function formatCultoWhatsAppText(week, cultoNum) {
-      const month = Math.ceil(week.weekNumber / 4);
-      const cultoTitle = getCultoName(cultoNum);
-      const lines = [
-        `*${cultoTitle} — Semana ${week.weekNumber} (Mês ${month})*`,
-        '',
-      ];
-
-      if (cultoNum === 1) {
-        const l1 = (week.culto1.louvores || []).map((id) => getSongById(id));
-        const h1 = getSongById(week.culto1.hino);
-        l1.forEach((s, idx) => {
-          if (s) lines.push(`${idx + 1}º Louvor: *${s.title}*${s.tone ? ` (Tom: ${s.tone})` : ''}`);
-        });
-        if (h1) lines.push(`Hino CC: *${h1.title}*${h1.tone ? ` (Tom: ${h1.tone})` : ''}`);
-      } else if (cultoNum === 2) {
-        const l2 = getSongById(week.culto2.louvor);
-        const h2 = getSongById(week.culto2.hino);
-        if (l2) lines.push(`Louvor: *${l2.title}*${l2.tone ? ` (Tom: ${l2.tone})` : ''}`);
-        if (h2) lines.push(`Hino CC: *${h2.title}*${h2.tone ? ` (Tom: ${h2.tone})` : ''}`);
-      } else if (cultoNum === 3) {
-        const l3 = getSongById(week.culto3.louvor);
-        if (l3) lines.push(`Louvor: *${l3.title}*${l3.tone ? ` (Tom: ${l3.tone})` : ''}`);
-      } else if (cultoNum === 4) {
-        const c4Songs = (week.culto4?.musicas || []).map((id) => getSongById(id)).filter(Boolean);
-        if (c4Songs.length === 0) {
-          lines.push('_(Sem músicas cadastradas ainda)_');
-        } else {
-          c4Songs.forEach((s, idx) => {
-            lines.push(`${idx + 1}. *${s.title}*${s.tone ? ` (Tom: ${s.tone})` : ''}`);
-          });
-        }
-      }
-
-      const rosterLines = formatRosterLines(week, cultoNum);
-      if (rosterLines.length > 0) {
-        lines.push('', ...rosterLines);
-      }
-
-      return lines.join('\n');
-    }
-
-    function openCultoWhatsAppModal(cultoNum) {
-      const week = state.weeks.find((w) => w.weekNumber === state.selectedWeek) || state.weeks[0];
-      const text = formatCultoWhatsAppText(week, cultoNum);
-      const encoded = encodeURIComponent(text);
-
-      dataModalMode = 'whatsapp-culto';
-      document.getElementById('dataModalTitle').textContent = `WhatsApp — ${getCultoName(cultoNum)} (Semana ${week.weekNumber})`;
-      document.getElementById('dataModalSubtitle').textContent = 'Revise a mensagem, copie ou clique em "Abrir no WhatsApp"';
-      const ta = document.getElementById('dataModalTextarea');
-      ta.readOnly = false;
-      ta.value = text;
-
-      const waBtn = document.getElementById('btnModalWhatsAppLink');
-      waBtn.href = `https://wa.me/?text=${encoded}`;
-      waBtn.classList.remove('hidden');
-      waBtn.classList.add('inline-flex');
-      document.getElementById('btnImportJsonConfirm').classList.add('hidden');
-
-      const modal = document.getElementById('dataModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function formatWeekText(week) {
-      const month = Math.ceil(week.weekNumber / 4);
-      const c1Name = getCultoName(1);
-      const c2Name = getCultoName(2);
-      const c3Name = getCultoName(3);
-      const c4Name = getCultoName(4);
-
-      const lines = [`*ESCALA — SEMANA ${week.weekNumber} (Mês ${month})*`, ''];
-      lines.push(`*${c1Name} (3 louvores + 1 hino):*`);
-      (week.culto1.louvores || []).forEach((id, i) => {
-        const s = getSongById(id);
-        if (s) lines.push(`${i + 1}. ${s.title}${s.tone ? ` [Tom: ${s.tone}]` : ''}`);
-      });
-      const h1 = getSongById(week.culto1.hino);
-      if (h1) lines.push(`Hino CC: ${h1.title}${h1.tone ? ` [Tom: ${h1.tone}]` : ''}`);
-      lines.push(...formatRosterLines(week, 1));
-
-      lines.push('', `*${c2Name} (2 músicas):*`);
-      const l2 = getSongById(week.culto2.louvor);
-      const h2 = getSongById(week.culto2.hino);
-      if (l2) lines.push(`- ${l2.title}${l2.tone ? ` [Tom: ${l2.tone}]` : ''}`);
-      if (h2) lines.push(`- ${h2.title}${h2.tone ? ` [Tom: ${h2.tone}]` : ''}`);
-      lines.push(...formatRosterLines(week, 2));
-
-      lines.push('', `*${c3Name} (1 louvor):*`);
-      const l3 = getSongById(week.culto3.louvor);
-      if (l3) lines.push(`- ${l3.title}${l3.tone ? ` [Tom: ${l3.tone}]` : ''}`);
-      lines.push(...formatRosterLines(week, 3));
-
-      if (week.culto4?.enabled) {
-        lines.push('', `*${c4Name} (Personalizado):*`);
-        const c4Songs = (week.culto4.musicas || []).map((id) => getSongById(id)).filter(Boolean);
-        if (c4Songs.length === 0) {
-          lines.push('- (Nenhuma música cadastrada)');
-        } else {
-          c4Songs.forEach((s, idx) => {
-            lines.push(`${idx + 1}. ${s.title}${s.tone ? ` [Tom: ${s.tone}]` : ''}`);
-          });
-        }
-        lines.push(...formatRosterLines(week, 4));
-      }
-
-      const reh = getWeeklyRehearsalItems(week);
-      lines.push('', '*Ensaio da Semana (4 louvores + 1 hino):*');
-      reh.forEach(({ song, label }) => {
-        lines.push(`[ ] ${label}: ${song.title}${song.tone ? ` (${song.tone})` : ''}`);
-      });
-
-      return lines.join('\n');
-    }
-
-    function openDataModal(mode) {
-      dataModalMode = mode;
-      const modal = document.getElementById('dataModal');
-      const ta = document.getElementById('dataModalTextarea');
-      const importBtn = document.getElementById('btnImportJsonConfirm');
-      const waBtn = document.getElementById('btnModalWhatsAppLink');
-
-      waBtn.classList.add('hidden');
-      waBtn.classList.remove('inline-flex');
-
-      if (mode === 'week-text') {
-        const week = state.weeks.find((w) => w.weekNumber === state.selectedWeek) || state.weeks[0];
-        document.getElementById('dataModalTitle').textContent = `Resumo da Semana ${week.weekNumber}`;
-        document.getElementById('dataModalSubtitle').textContent = 'Pronto para copiar e colar no WhatsApp da equipe';
-        ta.readOnly = false;
-        ta.value = formatWeekText(week);
-        importBtn.classList.add('hidden');
-      } else {
-        document.getElementById('dataModalTitle').textContent = 'Exportar / Importar JSON';
-        document.getElementById('dataModalSubtitle').textContent = 'Copie o JSON para backup ou cole um JSON válido e clique em "Importar JSON"';
-        ta.readOnly = false;
-        ta.value = JSON.stringify(
-          {
-            cultoNames: state.cultoNames,
-            weeks: state.weeks,
-            rehearsalChecked: state.rehearsalChecked,
-          },
-          null,
-          2
-        );
-        importBtn.classList.remove('hidden');
-      }
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeDataModal() {
-      const modal = document.getElementById('dataModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    async function handleImportJson() {
-      try {
-        const raw = JSON.parse(document.getElementById('dataModalTextarea').value);
-        if (Array.isArray(raw.weeks) && raw.weeks.length === 12) {
-          state.weeks = sanitizeWeeksAgainstSongs(raw.weeks, state.songs);
-        }
-        if (raw.cultoNames || raw.nomesCultos) {
-          state.cultoNames = normalizeCultoNames(raw.cultoNames || raw.nomesCultos);
-        }
-        if (raw.rehearsalChecked && typeof raw.rehearsalChecked === 'object') {
-          state.rehearsalChecked = raw.rehearsalChecked;
-        }
-        await saveScheduleToFirestore();
-        closeDataModal();
-        renderAll();
-        showToast('Dados importados e salvos no Firestore!', 'success');
-      } catch (err) {
-        showToast(`JSON inválido: ${err.message}`, 'warning');
-      }
-    }
-
-    // Tema Claro / Escuro
-    function initTheme() {
-      const saved = localStorage.getItem(THEME_KEY);
-      const isDark = saved ? saved === 'dark' : true;
-      applyTheme(isDark);
-    }
-
-    function applyTheme(isDark) {
-      document.documentElement.classList.toggle('dark', isDark);
-      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
-      document.getElementById('iconSun').classList.toggle('hidden', !isDark);
-      document.getElementById('iconMoon').classList.toggle('hidden', isDark);
-    }
-
-    function renderAll() {
-      const week = state.weeks.find((w) => w.weekNumber === state.selectedWeek) || state.weeks[0];
-      renderCoveragePanel();
-      renderWeekTabs();
-      if (week) {
-        renderCultos(week);
-        renderRehearsalChecklist(week);
-      }
-      renderRepertoireGrid();
-    }
-
-    function bindEvents() {
-      document.getElementById('btnToggleTheme').addEventListener('click', () => {
-        applyTheme(!document.documentElement.classList.contains('dark'));
-      });
-
-      document.getElementById('btnPrevWeek').addEventListener('click', () => {
-        state.selectedWeek = state.selectedWeek > 1 ? state.selectedWeek - 1 : 12;
-        renderAll();
-      });
-
-      document.getElementById('btnNextWeek').addEventListener('click', () => {
-        state.selectedWeek = state.selectedWeek < 12 ? state.selectedWeek + 1 : 1;
-        renderAll();
-      });
-
-      document.getElementById('btnToggleCulto4').addEventListener('click', enableOrFocusCulto4);
-      document.getElementById('btnAddCulto4Song').addEventListener('click', () => {
-        openSwapModal(state.selectedWeek, 'culto4_add', 0);
-      });
-      document.getElementById('btnRemoveCulto4').addEventListener('click', removeCulto4);
-
-      document.querySelectorAll('.btn-rename-culto').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const num = Number(btn.getAttribute('data-rename-culto'));
-          openRenameCultoModal(num);
-        });
-      });
-      document.getElementById('btnCloseRenameCultoModal').addEventListener('click', closeRenameCultoModal);
-      document.getElementById('btnCancelRenameCulto').addEventListener('click', closeRenameCultoModal);
-      document.getElementById('renameCultoForm').addEventListener('submit', handleRenameCultoSubmit);
-      document.getElementById('btnResetCultoName').addEventListener('click', handleResetCultoName);
-      document.getElementById('renameCultoModal').addEventListener('click', (e) => {
-        if (e.target.id === 'renameCultoModal') closeRenameCultoModal();
-      });
-
-      document.querySelectorAll('.btn-share-culto').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const num = Number(btn.getAttribute('data-share-culto'));
-          openCultoWhatsAppModal(num);
-        });
-      });
-
-      document.querySelectorAll('.btn-roster-culto').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const num = Number(btn.getAttribute('data-roster-culto'));
-          openRosterModal(num);
-        });
-      });
-
-      document.getElementById('btnOpenTeamModal').addEventListener('click', openTeamModal);
-      document.getElementById('btnCloseTeamModal').addEventListener('click', closeTeamModal);
-      document.getElementById('memberForm').addEventListener('submit', handleAddMember);
-      document.getElementById('memberRoleSelect').addEventListener('change', (e) => {
-        document.getElementById('customRoleWrapper').classList.toggle('hidden', e.target.value !== 'Outra');
-      });
-      document.getElementById('teamModal').addEventListener('click', (e) => {
-        if (e.target.id === 'teamModal') closeTeamModal();
-      });
-
-      document.getElementById('btnCloseRosterModal').addEventListener('click', closeRosterModal);
-      document.getElementById('btnSaveRosterModal').addEventListener('click', closeRosterModal);
-      document.getElementById('btnRosterManageTeam').addEventListener('click', openTeamModal);
-      document.getElementById('btnRosterShareWhatsApp').addEventListener('click', () => {
-        if (!rosterContext) return;
-        const { cultoNum } = rosterContext;
-        closeRosterModal();
-        openCultoWhatsAppModal(cultoNum);
-      });
-      document.getElementById('rosterModal').addEventListener('click', (e) => {
-        if (e.target.id === 'rosterModal') closeRosterModal();
-      });
-
-      document.getElementById('btnAutoDistributePending').addEventListener('click', autoDistributePendingSongs);
-
-      document.getElementById('btnClearRehearsalCheck').addEventListener('click', async () => {
-        const prefix = `w${state.selectedWeek}-`;
-        Object.keys(state.rehearsalChecked).forEach((k) => {
-          if (k.startsWith(prefix)) delete state.rehearsalChecked[k];
-        });
-        await saveScheduleToFirestore();
-        const week = state.weeks.find((w) => w.weekNumber === state.selectedWeek);
-        if (week) renderRehearsalChecklist(week);
-        showToast('Checklist da semana limpo.', 'info');
-      });
-
-      document.getElementById('searchRepertoire').addEventListener('input', renderRepertoireGrid);
-      document.getElementById('filterCategory').addEventListener('change', renderRepertoireGrid);
-      document.getElementById('filterTag').addEventListener('change', renderRepertoireGrid);
-
-      document.getElementById('btnCloseSwapModal').addEventListener('click', closeSwapModal);
-      document.getElementById('swapModal').addEventListener('click', (e) => {
-        if (e.target.id === 'swapModal') closeSwapModal();
-      });
-      const refreshSwapList = () => {
-        if (!swapContext) return;
-        const week = state.weeks.find((w) => w.weekNumber === swapContext.weekNumber);
-        const isHino = swapContext.section === 'culto1_hino' || swapContext.section === 'culto2_hino';
-        const isCulto3 = swapContext.section === 'culto3_louvor';
-        const allowAnyCategory = swapContext.section === 'culto4_musica' || swapContext.section === 'culto4_add';
-        let cur = null;
-        if (swapContext.section === 'culto1_louvor') cur = getSongById(week.culto1.louvores[swapContext.index]);
-        if (swapContext.section === 'culto1_hino') cur = getSongById(week.culto1.hino);
-        if (swapContext.section === 'culto2_louvor') cur = getSongById(week.culto2.louvor);
-        if (swapContext.section === 'culto2_hino') cur = getSongById(week.culto2.hino);
-        if (swapContext.section === 'culto3_louvor') cur = getSongById(week.culto3.louvor);
-        if (swapContext.section === 'culto4_musica') cur = getSongById(week.culto4?.musicas?.[swapContext.index]);
-        renderSwapSuggestions(cur, isHino, isCulto3, allowAnyCategory);
-      };
-      document.getElementById('swapSearchInput').addEventListener('input', refreshSwapList);
-      document.getElementById('swapCategorySelect').addEventListener('change', refreshSwapList);
-
-      document.getElementById('btnOpenAddSong').addEventListener('click', () => openSongFormModal(null));
-      document.getElementById('btnCloseSongFormModal').addEventListener('click', closeSongFormModal);
-      document.getElementById('btnCancelSongForm').addEventListener('click', closeSongFormModal);
-      document.getElementById('songForm').addEventListener('submit', handleSongFormSubmit);
-      document.getElementById('songFormModal').addEventListener('click', (e) => {
-        if (e.target.id === 'songFormModal') closeSongFormModal();
-      });
-
-      document.getElementById('btnOpenJsonModal').addEventListener('click', () => openDataModal('export-json'));
-      document.getElementById('btnExportWeekText').addEventListener('click', () => openDataModal('week-text'));
-      document.getElementById('btnCloseDataModal').addEventListener('click', closeDataModal);
-      document.getElementById('dataModal').addEventListener('click', (e) => {
-        if (e.target.id === 'dataModal') closeDataModal();
-      });
-      document.getElementById('btnImportJsonConfirm').addEventListener('click', handleImportJson);
-
-      document.getElementById('btnCopyModalText').addEventListener('click', async () => {
-        const txt = document.getElementById('dataModalTextarea').value;
-        try {
-          await navigator.clipboard.writeText(txt);
-          showToast('Copiado para a área de transferência!', 'success');
-        } catch {
-          document.getElementById('dataModalTextarea').select();
-          document.execCommand('copy');
-          showToast('Texto copiado!', 'success');
-        }
-      });
-
-      document.getElementById('btnResetSchedule').addEventListener('click', async () => {
-        if (confirm('Deseja resetar a escala para o padrão de 12 semanas? As músicas cadastradas no Firestore serão mantidas.')) {
-          await resetScheduleToDefault(true);
-        }
-      });
-    }
-
-    async function init() {
-      initTheme();
-      bindEvents();
-      await loadFromFirestore();
-      renderAll();
-    }
-
-    init();
-  </script>
+  <script type="module" src="./js/modals-and-events.js"></script>
 </body>
 </html>
